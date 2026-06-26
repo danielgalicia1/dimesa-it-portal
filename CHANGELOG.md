@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-06-26
+
+### Added
+- Configuración inicial del proyecto Next.js.
+- Instalación de Tailwind CSS.
+- Integración de shadcn/ui.
+- Definición de la arquitectura inicial del frontend.
+- Configuración del flujo de trabajo con Codex.
+- Primera versión de la página principal de DIMESA IT Portal.
+
 ## v0.0.3 - Modelo del Negocio
 
 ### Agregado
