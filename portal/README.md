@@ -1,36 +1,175 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DIMESA IT Portal
 
-## Getting Started
+> Sistema interno para la gestión integral de Activos TI y procesos operativos del departamento de Tecnologías de la Información de DIMESA.
 
-First, run the development server:
+# DIMESA IT Portal
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Sistema para la administración, estandarización y optimización de la operación del área de Tecnologías de la Información de DIMESA.
+
+---
+
+# Objetivo
+
+DIMESA IT Portal tiene como propósito centralizar la información del departamento de TI y estandarizar sus procesos operativos para evitar la dependencia del conocimiento de una sola persona.
+
+El sistema permitirá administrar:
+
+- Activos TI
+- Licencias
+- Proveedores
+- Credenciales
+- Mantenimientos
+- Consumibles
+- Bitácora
+- Manuales
+- Dashboard operativo
+
+---
+
+# Estado del proyecto
+
+| Módulo | Estado |
+|----------|---------|
+| Dashboard | ✅ Implementado |
+| Activos TI | 🟡 En análisis |
+| Licencias | ⏳ Pendiente |
+| Proveedores | ⏳ Pendiente |
+| Credenciales | ⏳ Pendiente |
+| Mantenimientos | ⏳ Pendiente |
+| Bitácora | ⏳ Pendiente |
+
+---
+
+# Tecnologías
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Git
+- GitHub
+
+Próximamente:
+
+- Supabase
+- Google Workspace API
+- Vercel
+
+---
+
+# Arquitectura
+
+El proyecto está organizado por módulos funcionales.
+
+```
+portal/
+
+app/
+
+components/
+
+features/
+
+services/
+
+types/
+
+utils/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Cada módulo será independiente y reutilizará componentes comunes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Documentación
 
-## Learn More
+## Proyecto
 
-To learn more about Next.js, take a look at the following resources:
+docs/00_Project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Project Charter
+- Vision
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Análisis
 
-## Deploy on Vercel
+docs/01_Analisis
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Mapa de Procesos TI
+- Entidad Activo
+- Ciclo de Vida del Activo
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Arquitectura
+
+docs/02_Arquitectura
+
+- Arquitectura General
+- ADR
+
+## Módulos
+
+docs/04_Modulos
+
+- Dashboard
+- Activos TI
+
+---
+
+# Cómo ejecutar el proyecto
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Abrir:
+
+http://localhost:3000
+
+---
+
+# Flujo de desarrollo
+
+Cada nueva funcionalidad seguirá este proceso:
+
+1. Análisis
+2. Reglas de negocio
+3. Entidades
+4. Arquitectura
+5. Diseño de interfaz
+6. Implementación
+7. Revisión
+8. Documentación
+9. Commit
+
+---
+
+# Principios del proyecto
+
+- La información no debe depender de una sola persona.
+- Todo movimiento genera historial.
+- Todo proceso debe ser trazable.
+- El sistema administrará procesos, no solamente información.
+- Todo gira alrededor de los Activos TI.
+
+---
+
+# Roadmap
+
+Sprint 5
+- ✅ Dashboard
+
+Sprint 6
+- 🟡 Activos TI
+
+Sprint 7
+- 🎨 Diseño del módulo Activos
+
+Sprint 8
+- 💻 Implementación del módulo Activos
+
+Sprint 9
+- 🗄️ Base de datos (Supabase)
+
+Sprint 10
+- 🔗 Integración con Supabase
