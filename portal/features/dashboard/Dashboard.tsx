@@ -13,6 +13,7 @@ import { AppCard } from "@/components/ui/AppCard"
 import { Button } from "@/components/ui/button"
 import { PageTitle } from "@/components/ui/PageTitle"
 import { SectionTitle } from "@/components/ui/SectionTitle"
+import { AppLayout } from "@/components/Layout/AppLayout"
 import { cn } from "@/lib/utils"
 
 import {
@@ -46,7 +47,7 @@ const quickActions = [
 
 export function Dashboard() {
   return (
-    <main className="dark min-h-screen bg-[#010409] text-foreground">
+    <AppLayout>
       <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <header className="mb-9">
           <div className="mb-3 flex items-center gap-2 text-sm font-medium text-blue-400">
@@ -195,6 +196,6 @@ export function Dashboard() {
           </section>
         </div>
       </div>
-    </main>
+    </AppLayout>
   )
 }
