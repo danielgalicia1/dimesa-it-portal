@@ -1,3 +1,5 @@
+"use client"
+
 import { Plus, Search } from "lucide-react"
 import Link from "next/link"
 
@@ -5,17 +7,19 @@ import { AppLayout } from "@/components/Layout/AppLayout"
 import { AppCard } from "@/components/ui/AppCard"
 import { Button } from "@/components/ui/button"
 import { PageTitle } from "@/components/ui/PageTitle"
+import { useAssets } from "@/hooks/useAssets"
 import { cn } from "@/lib/utils"
+import type { AssetStatus } from "@/types/asset"
 
-import { assets } from "./mock-data"
-
-const statusStyles: Record<(typeof assets)[number]["status"], string> = {
+const statusStyles: Record<AssetStatus, string> = {
   Disponible: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
   Asignado: "border-blue-400/20 bg-blue-400/10 text-blue-300",
   Mantenimiento: "border-amber-400/20 bg-amber-400/10 text-amber-200",
 }
 
 export function Assets() {
+  const { assets, source } = useAssets()
+
   return (
     <AppLayout>
       <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
@@ -40,7 +44,22 @@ export function Assets() {
           </Button>
         </header>
 
-        <section className="mt-8" aria-label="Listado de activos TI">
+        <AppCard className="mt-8" title="Estado de datos">
+          <div className="grid gap-3 text-sm sm:grid-cols-3">
+            <p className="text-muted-foreground">
+              <span className="mr-2 text-emerald-400" aria-hidden="true">●</span>
+              Fuente: <span className="font-medium text-foreground">AssetProvider</span>
+            </p>
+            <p className="text-muted-foreground">
+              Activos cargados: <span className="font-medium text-foreground">{assets.length}</span>
+            </p>
+            <p className="text-muted-foreground">
+              Origen: <span className="font-medium text-foreground">{source}</span>
+            </p>
+          </div>
+        </AppCard>
+
+        <section className="mt-6" aria-label="Listado de activos TI">
           <div className="relative mb-4 max-w-md">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
