@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dashboard | DIMESA IT Portal",
-  description: "Operational overview of the DIMESA IT department.",
+  title: "Panel de control | DIMESA IT Portal",
+  description: "Resumen operativo del Departamento de TI de DIMESA.",
 };
 
 export default function RootLayout({

@@ -3,19 +3,16 @@
 import { Plus, Search } from "lucide-react"
 import Link from "next/link"
 
-import { AppLayout } from "@/components/Layout/AppLayout"
-import { AppCard } from "@/components/ui/AppCard"
+import { AppLayout } from "@/components/layout/AppLayout"
 import { Button } from "@/components/ui/button"
-import { PageTitle } from "@/components/ui/PageTitle"
+import { Card } from "@/components/ui/Card"
+import { InfoGrid } from "@/components/ui/InfoGrid"
+import { InfoItem } from "@/components/ui/InfoItem"
+import { PageHeader } from "@/components/ui/PageHeader"
+import { StatusBadge } from "@/components/ui/StatusBadge"
 import { useAssets } from "@/hooks/useAssets"
-import { cn } from "@/lib/utils"
-import type { AssetStatus } from "@/types/asset"
 
-const statusStyles: Record<AssetStatus, string> = {
-  Disponible: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-  Asignado: "border-blue-400/20 bg-blue-400/10 text-blue-300",
-  Mantenimiento: "border-amber-400/20 bg-amber-400/10 text-amber-200",
-}
+import { assetStatusTones } from "./asset-status"
 
 export function Assets() {
   const { assets, source } = useAssets()
@@ -23,7 +20,7 @@ export function Assets() {
   return (
     <AppLayout>
       <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <nav className="text-sm text-muted-foreground" aria-label="Breadcrumb">
+        <nav className="text-sm text-muted-foreground" aria-label="Ruta de navegación">
           <Link href="/" className="transition-colors hover:text-foreground">
             Inicio
           </Link>
@@ -31,33 +28,25 @@ export function Assets() {
           <span className="text-foreground" aria-current="page">Activos TI</span>
         </nav>
 
-        <header className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <PageTitle>Activos TI</PageTitle>
-            <p className="mt-2 text-base text-muted-foreground sm:text-lg">
-              Administra el ciclo de vida de los activos tecnológicos.
-            </p>
-          </div>
-          <Button type="button" size="lg">
-            <Plus aria-hidden="true" />
-            Nuevo Activo
-          </Button>
-        </header>
+        <PageHeader
+          className="mt-6"
+          title="Activos TI"
+          description="Administra el ciclo de vida de los activos tecnológicos."
+          actions={
+            <Button type="button" size="lg">
+              <Plus aria-hidden="true" />
+              Nuevo Activo
+            </Button>
+          }
+        />
 
-        <AppCard className="mt-8" title="Estado de datos">
-          <div className="grid gap-3 text-sm sm:grid-cols-3">
-            <p className="text-muted-foreground">
-              <span className="mr-2 text-emerald-400" aria-hidden="true">●</span>
-              Fuente: <span className="font-medium text-foreground">AssetProvider</span>
-            </p>
-            <p className="text-muted-foreground">
-              Activos cargados: <span className="font-medium text-foreground">{assets.length}</span>
-            </p>
-            <p className="text-muted-foreground">
-              Origen: <span className="font-medium text-foreground">{source}</span>
-            </p>
-          </div>
-        </AppCard>
+        <Card className="mt-8" title="Estado de datos">
+          <InfoGrid>
+            <InfoItem label="Fuente" value="AssetProvider" indicator="●" />
+            <InfoItem label="Activos cargados" value={assets.length} />
+            <InfoItem label="Origen" value={source} />
+          </InfoGrid>
+        </Card>
 
         <section className="mt-6" aria-label="Listado de activos TI">
           <div className="relative mb-4 max-w-md">
@@ -73,7 +62,7 @@ export function Assets() {
             />
           </div>
 
-          <AppCard>
+          <Card>
               <table className="w-full table-fixed border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-muted-foreground">
@@ -88,21 +77,21 @@ export function Assets() {
                   {assets.map((asset) => (
                     <tr key={asset.code} className="border-b border-white/10 last:border-0">
                       <td className="break-words px-2 py-4 font-mono text-xs text-blue-300 sm:px-3">
-                        {asset.code}
+                        <Link
+                          href={`/assets/${encodeURIComponent(asset.code)}`}
+                          className="transition-colors hover:text-blue-200 hover:underline"
+                        >
+                          {asset.code}
+                        </Link>
                       </td>
                       <td className="break-words px-2 py-4 font-medium text-foreground sm:px-3">
                         {asset.name}
                       </td>
                       <td className="hidden px-3 py-4 text-muted-foreground md:table-cell">{asset.type}</td>
                       <td className="px-2 py-4 sm:px-3">
-                        <span
-                          className={cn(
-                            "inline-flex max-w-full rounded-full border px-2 py-1 text-xs font-medium sm:px-2.5",
-                            statusStyles[asset.status]
-                          )}
-                        >
+                        <StatusBadge tone={assetStatusTones[asset.status]}>
                           {asset.status}
-                        </span>
+                        </StatusBadge>
                       </td>
                       <td className="hidden px-3 py-4 text-muted-foreground lg:table-cell">
                         {asset.responsible}
@@ -111,7 +100,7 @@ export function Assets() {
                   ))}
                 </tbody>
               </table>
-          </AppCard>
+          </Card>
         </section>
       </div>
     </AppLayout>

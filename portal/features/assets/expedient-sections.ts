@@ -1,0 +1,15 @@
+export const expedientSections = [
+  { id: "informacion-general", label: "Información General", enabled: true },
+  { id: "usuario-asignado", label: "Usuario Asignado", enabled: false },
+  { id: "hardware", label: "Hardware", enabled: false },
+  { id: "software", label: "Software", enabled: false },
+  { id: "licencias", label: "Licencias", enabled: false },
+  { id: "garantias", label: "Garantías", enabled: false },
+  { id: "mantenimiento", label: "Mantenimiento", enabled: false },
+  { id: "historial", label: "Historial", enabled: false },
+  { id: "documentos", label: "Documentos", enabled: false },
+  { id: "evidencias", label: "Evidencias", enabled: false },
+  { id: "bitacora", label: "Bitácora", enabled: false },
+  { id: "relaciones", label: "Relaciones", enabled: false },
+  { id: "observaciones", label: "Observaciones", enabled: false },
+] as const

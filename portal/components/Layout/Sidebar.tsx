@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 
 const navigationItems = [
-  { label: "Dashboard", href: "/", icon: LayoutDashboard },
+  { label: "Panel de control", href: "/", icon: LayoutDashboard },
   { label: "Activos TI", href: "/assets", icon: Laptop },
 ]
 

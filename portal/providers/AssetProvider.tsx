@@ -7,7 +7,7 @@ import type { Asset } from "@/types/asset"
 
 interface AssetContextValue {
   assets: readonly Asset[]
-  source: "Mock Data"
+  source: "Datos simulados"
 }
 
 export const AssetContext = createContext<AssetContextValue | null>(null)
@@ -20,7 +20,7 @@ export function AssetProvider({ children }: AssetProviderProps) {
   const [assets] = useState<readonly Asset[]>(getAssets)
 
   return (
-    <AssetContext.Provider value={{ assets, source: "Mock Data" }}>
+    <AssetContext.Provider value={{ assets, source: "Datos simulados" }}>
       {children}
     </AssetContext.Provider>
   )

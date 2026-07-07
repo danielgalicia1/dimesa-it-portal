@@ -9,15 +9,20 @@ import {
   TriangleAlert,
 } from "lucide-react"
 
-import { AppCard } from "@/components/ui/AppCard"
+import { ActionBar } from "@/components/ui/ActionBar"
 import { Button } from "@/components/ui/button"
-import { PageTitle } from "@/components/ui/PageTitle"
-import { SectionTitle } from "@/components/ui/SectionTitle"
-import { AppLayout } from "@/components/Layout/AppLayout"
+import { Card } from "@/components/ui/Card"
+import { InfoGrid } from "@/components/ui/InfoGrid"
+import { InfoItem } from "@/components/ui/InfoItem"
+import { PageHeader } from "@/components/ui/PageHeader"
+import { SectionHeader } from "@/components/ui/SectionHeader"
+import { StatusBadge } from "@/components/ui/StatusBadge"
+import { AppLayout } from "@/components/layout/AppLayout"
 import { cn } from "@/lib/utils"
 
 import {
   priorityAlerts,
+  projectStatus,
   recentActivity,
   statistics,
   summaryItems,
@@ -39,32 +44,34 @@ const alertDotStyles: Record<DashboardTone, string> = {
 }
 
 const quickActions = [
-  { label: "Register Equipment", icon: Laptop },
-  { label: "Register License", icon: ShieldCheck },
-  { label: "Register Provider", icon: Building2 },
-  { label: "Register Maintenance", icon: CalendarClock },
+  { label: "Registrar equipo", icon: Laptop },
+  { label: "Registrar licencia", icon: ShieldCheck },
+  { label: "Registrar proveedor", icon: Building2 },
+  { label: "Registrar mantenimiento", icon: CalendarClock },
 ]
 
 export function Dashboard() {
   return (
     <AppLayout>
       <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <header className="mb-9">
-          <div className="mb-3 flex items-center gap-2 text-sm font-medium text-blue-400">
+        <PageHeader
+          className="mb-9"
+          eyebrow={
+            <>
             <Activity className="size-4" aria-hidden="true" />
-            IT Operations Center
-          </div>
-          <PageTitle>Dashboard</PageTitle>
-          <p className="mt-2 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Operational overview of the IT department.
-          </p>
-        </header>
+            Centro de Operaciones de TI
+            </>
+          }
+          title="Panel de control"
+          description="Resumen operativo del Departamento de TI."
+          descriptionClassName="max-w-2xl"
+        />
 
         <section aria-labelledby="executive-summary">
-          <SectionTitle id="executive-summary">Executive summary</SectionTitle>
+          <SectionHeader headingId="executive-summary" title="Resumen ejecutivo" />
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {summaryItems.map((item) => (
-              <AppCard
+              <Card
                 key={item.label}
                 className={cn("border", toneStyles[item.tone])}
               >
@@ -81,21 +88,40 @@ export function Dashboard() {
                   </div>
                   <ArrowRight className="mt-1 size-5 opacity-70" aria-hidden="true" />
                 </div>
-              </AppCard>
+              </Card>
             ))}
           </div>
         </section>
 
+        <Card className="mt-10" title="Estado del Proyecto">
+          <InfoGrid className="sm:grid-cols-2 lg:grid-cols-4">
+            <InfoItem label="Versión" value={projectStatus.version} />
+            <InfoItem label="Sprint actual" value={projectStatus.sprint} />
+            <InfoItem
+              label="Estado"
+              value={
+                <StatusBadge tone="warning">
+                  {projectStatus.status}
+                </StatusBadge>
+              }
+            />
+            <InfoItem label="Arquitectura" value={projectStatus.architecture} />
+          </InfoGrid>
+        </Card>
+
         <section className="mt-10" aria-labelledby="priority-alerts">
-          <div className="flex items-center gap-2">
-            <SectionTitle id="priority-alerts">Priority alerts</SectionTitle>
-            <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-semibold text-red-300">
-              4 open
-            </span>
-          </div>
+          <SectionHeader
+            headingId="priority-alerts"
+            title="Alertas prioritarias"
+            badge={
+              <StatusBadge tone="critical" appearance="counter">
+              4 abiertas
+              </StatusBadge>
+            }
+          />
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {priorityAlerts.map((alert) => (
-              <AppCard key={alert.title} className="h-full">
+              <Card key={alert.title} className="h-full">
                 <div className="flex h-full flex-col">
                   <div className="flex items-start gap-3">
                     <span
@@ -111,25 +137,25 @@ export function Dashboard() {
                     {alert.meta}
                   </p>
                 </div>
-              </AppCard>
+              </Card>
             ))}
           </div>
         </section>
 
         <section className="mt-10" aria-labelledby="quick-statistics">
-          <SectionTitle id="quick-statistics">Quick statistics</SectionTitle>
+          <SectionHeader headingId="quick-statistics" title="Estadísticas rápidas" />
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {statistics.map((statistic) => {
               const Icon = statistic.icon
               return (
-                <AppCard key={statistic.label}>
+                <Card key={statistic.label}>
                   <Icon className="size-5 text-blue-400" aria-hidden="true" />
                   <p className="mt-5 text-3xl font-semibold tracking-tight text-foreground">
                     {statistic.value}
                   </p>
                   <p className="mt-1 font-medium text-foreground">{statistic.label}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{statistic.detail}</p>
-                </AppCard>
+                </Card>
               )
             })}
           </div>
@@ -137,8 +163,8 @@ export function Dashboard() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(300px,0.8fr)]">
           <section aria-labelledby="recent-activity">
-            <SectionTitle id="recent-activity">Recent activity</SectionTitle>
-            <AppCard className="mt-4">
+            <SectionHeader headingId="recent-activity" title="Actividad reciente" />
+            <Card className="mt-4">
               <ol className="space-y-0">
                 {recentActivity.map((event, index) => (
                   <li key={`${event.title}-${event.time}`} className="relative flex gap-4 pb-6 last:pb-0">
@@ -158,17 +184,17 @@ export function Dashboard() {
                   </li>
                 ))}
               </ol>
-            </AppCard>
+            </Card>
           </section>
 
           <section aria-labelledby="quick-actions">
-            <SectionTitle id="quick-actions">Quick actions</SectionTitle>
-            <AppCard
+            <SectionHeader headingId="quick-actions" title="Acciones rápidas" />
+            <Card
               className="mt-4"
-              title="Create a new record"
-              description="Jump directly into a frequent IT workflow."
+              title="Crear un nuevo registro"
+              description="Accede directamente a un flujo frecuente de TI."
             >
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <ActionBar className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {quickActions.map((action) => {
                   const Icon = action.icon
                   return (
@@ -187,12 +213,12 @@ export function Dashboard() {
                     </Button>
                   )
                 })}
-              </div>
+              </ActionBar>
               <div className="mt-5 flex items-start gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-100/80">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                Demo actions are visual only and do not write to a database.
+                Las acciones de demostración son únicamente visuales y no escriben en una base de datos.
               </div>
-            </AppCard>
+            </Card>
           </section>
         </div>
       </div>
