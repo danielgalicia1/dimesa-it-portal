@@ -703,7 +703,7 @@ No se implementaron formularios, mutaciones, persistencia, carga de archivos ni 
 
 ## Estado de implementación - Sprint 7.8
 
-El Sprint 7.8 fue autorizado para convertir Activos TI en el primer flujo vertical persistente del portal:
+El Sprint 7.8 quedó completado el 14 de julio de 2026 y convirtió Activos TI en el primer flujo vertical persistente del portal:
 
 - Supabase/PostgreSQL como plataforma central de datos.
 - Supabase Auth, perfiles y roles mínimos del portal.
@@ -716,4 +716,4 @@ El Sprint 7.8 fue autorizado para convertir Activos TI en el primer flujo vertic
 - Modelado físico inicial de Software, Licencias, Garantías, Documentos, Evidencias, Bitácora, Relaciones y Observaciones.
 - Bucket privado preparado para archivos del expediente.
 
-Las interfaces detalladas de las secciones modeladas pero todavía no habilitadas se implementarán en Sprint posteriores. La validación local de migraciones y seeds requiere que Docker Desktop esté disponible.
+Las migraciones y el seed se ejecutaron en Supabase local. También se validaron autenticación, rutas protegidas y los flujos persistentes habilitados del Expediente. Las interfaces detalladas de las secciones modeladas pero todavía no habilitadas se implementarán en Sprint posteriores expresamente autorizados.

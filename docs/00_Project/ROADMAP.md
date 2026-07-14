@@ -18,19 +18,20 @@ Consolidar el registro cronológico de los Sprint realizados y mantener visible 
 | Sprint 7.5.1 | Completado | Localización inicial de la interfaz al Español (México). |
 | Sprint 7.6 | Completado | Design System empresarial y componentes del Expediente. |
 | Sprint 7.7 | Completado | Arquitectura base del Expediente y consolidación del framework genérico de entidades. |
+| Sprint 7.8 | Completado | Plataforma Supabase y flujo persistente de alta, consulta, edición, asignación, mantenimiento e Historial de Activos TI. |
 
 ## Cierre más reciente
 
-- **Sprint:** 7.7 - Consolidación de la Arquitectura Base.
-- **Fecha de cierre:** 13 de julio de 2026.
-- **Resultado:** arquitectura canónica validada, expediente navegable y framework genérico de entidades consolidado.
-- **Siguiente decisión:** definir y autorizar el alcance funcional del Sprint 7.8.
+- **Sprint:** 7.8 - Activos TI Funcional y Plataforma de Datos.
+- **Fecha de cierre:** 14 de julio de 2026.
+- **Resultado:** plataforma Supabase reproducible, autenticación segura y primer flujo vertical persistente de Activos TI validados localmente.
+- **Siguiente decisión:** definir y autorizar el alcance funcional del Sprint 7.9.
 
-## Sprint pendiente
+## Próximo Sprint
 
 | Sprint | Estado | Alcance |
 |---|---|---|
-| Sprint 7.8 | En progreso | Plataforma Supabase y flujo completo de alta, consulta, edición, asignación, mantenimiento e Historial de Activos TI. |
+| Sprint 7.9 | Pendiente de autorización | Alcance funcional por definir. |
 
 ## Horizonte posterior
 

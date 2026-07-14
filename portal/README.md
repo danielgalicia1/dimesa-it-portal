@@ -31,7 +31,7 @@ El sistema permitirá administrar:
 | Módulo | Estado |
 |----------|---------|
 | Dashboard | ✅ Implementado |
-| Activos TI | 🟡 Sprint 7.8; flujo persistente en implementación |
+| Activos TI | ✅ Sprint 7.8; flujo persistente implementado |
 | Licencias | ⏳ Pendiente |
 | Proveedores | ⏳ Pendiente |
 | Credenciales | ⏳ Pendiente |
@@ -115,16 +115,44 @@ docs/04_Modulos
 
 ---
 
-# Cómo ejecutar el proyecto
+# Desarrollo local
+
+## Requisitos
+
+- Node.js y pnpm.
+- Docker Desktop en ejecución.
+
+## Primer arranque
+
+1. Instala las dependencias:
 
 ```bash
 pnpm install
+```
+
+2. Copia `.env.example` como `.env.local` y conserva la URL local de Supabase.
+3. Inicia Supabase:
+
+```bash
+pnpm db:start
+```
+
+4. Copia el valor local `PUBLISHABLE_KEY` mostrado por Supabase en `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dentro de `.env.local`. Nunca uses `SECRET_KEY` ni `SERVICE_ROLE_KEY` en variables públicas.
+5. Inicia Next.js:
+
+```bash
 pnpm dev
 ```
 
-Abrir:
+6. Abre [http://localhost:3000](http://localhost:3000).
 
-http://localhost:3000
+El primer usuario creado desde `/login` inicializa el rol de administrador. Los registros posteriores reciben el rol de consulta hasta que un administrador los autorice.
+
+Para detener la plataforma local:
+
+```bash
+pnpm db:stop
+```
 
 ---
 
@@ -156,8 +184,9 @@ Cada nueva funcionalidad seguirá este proceso:
 
 # Roadmap
 
-- **Sprint actual:** 7.8 - Activos TI Funcional y Plataforma de Datos.
-- **Estado:** en progreso desde el 13 de julio de 2026.
-- **Alcance:** Supabase/PostgreSQL y primer flujo vertical persistente de Activos TI.
+- **Último Sprint cerrado:** 7.8 - Activos TI Funcional y Plataforma de Datos.
+- **Estado:** completado el 14 de julio de 2026.
+- **Resultado:** Supabase/PostgreSQL, autenticación y primer flujo vertical persistente de Activos TI validados localmente.
+- **Siguiente Sprint:** 7.9, pendiente de definición y autorización.
 
 Consulta el [roadmap oficial](../docs/00_Project/ROADMAP.md) para conocer el historial y los bloques posteriores.

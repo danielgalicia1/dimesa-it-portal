@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 const optionalUuid = z
-  .union([z.uuid(), z.literal("")])
+  .union([z.guid(), z.literal("")])
   .transform((value) => value || null)
 
 const optionalDate = z
@@ -17,7 +17,7 @@ export const assetFormSchema = z.object({
   id: optionalUuid.optional(),
   inventoryNumber: z.string().trim().min(3).max(40),
   name: z.string().trim().min(3).max(160),
-  assetTypeId: z.uuid(),
+  assetTypeId: z.guid(),
   brand: z.string().trim().min(1).max(100),
   model: z.string().trim().min(1).max(120),
   serialNumber: z.string().trim().max(120).optional().transform((value) => value || null),
@@ -32,7 +32,7 @@ export const assetFormSchema = z.object({
     "replacement",
     "retired",
   ]),
-  locationId: z.uuid(),
+  locationId: z.guid(),
   areaId: optionalUuid,
   acquisitionProviderId: optionalUuid,
   acquiredOn: optionalDate,
@@ -48,22 +48,22 @@ export const assetFormSchema = z.object({
 })
 
 export const assignmentSchema = z.object({
-  assetId: z.uuid(),
+  assetId: z.guid(),
   assetCode: z.string().trim().min(1),
-  personId: z.uuid(),
+  personId: z.guid(),
   locationId: optionalUuid,
   notes: z.string().trim().max(1000).optional().transform((value) => value || null),
 })
 
 export const closeAssignmentSchema = z.object({
-  assignmentId: z.uuid(),
+  assignmentId: z.guid(),
   assetCode: z.string().trim().min(1),
   closeStatus: z.enum(["returned", "reassigned"]),
   closeReason: z.string().trim().min(3).max(1000),
 })
 
 export const maintenanceSchema = z.object({
-  assetId: z.uuid(),
+  assetId: z.guid(),
   assetCode: z.string().trim().min(1),
   type: z.enum(["preventive", "corrective"]),
   reason: z.string().trim().min(5).max(2000),
@@ -72,7 +72,7 @@ export const maintenanceSchema = z.object({
 })
 
 export const closeMaintenanceSchema = z.object({
-  maintenanceId: z.uuid(),
+  maintenanceId: z.guid(),
   assetCode: z.string().trim().min(1),
   diagnosis: z.string().trim().min(5).max(3000),
   workPerformed: z.string().trim().min(5).max(3000),

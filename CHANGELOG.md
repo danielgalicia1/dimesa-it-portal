@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-07-13 - Sprint 7.8 (En progreso)
+## 2026-07-14 - Cierre de Sprint 7.8
 
 ### Added
 
@@ -12,16 +12,28 @@
 - Supabase Auth, sesiones SSR y políticas Row Level Security.
 - Formularios de alta, edición, asignación, devolución, apertura y cierre de mantenimiento.
 - Búsqueda y filtros funcionales en el listado de Activos TI.
+- Control accesible para mostrar u ocultar la contraseña en el acceso al portal.
 
 ### Changed
 
 - `asset.service.ts` dejó de consumir Mock Data y utiliza Supabase mediante la frontera de servicios.
 - El Dashboard enlaza la acción de registrar un Activo TI con el flujo persistente.
 - El Expediente habilita Información General, Usuario Asignado, Hardware, Mantenimiento e Historial.
+- La validación de contraseñas informa en español los requisitos de longitud, mayúscula, minúscula y número.
 
-### Pending validation
+### Fixed
 
-- Ejecución de migraciones y seeds en Supabase local cuando Docker Desktop esté disponible.
+- El estado inicial compartido de los formularios de Activos se separó de `actions.ts` para que los archivos `use server` exporten exclusivamente funciones asíncronas compatibles con Next.js 16.
+- Los schemas aceptan los identificadores UUID deterministas del seed mediante `z.guid()`, manteniendo compatibilidad con PostgreSQL y Zod 4.
+- Una migración permite el retorno controlado `Asignado → Disponible` cuando la asignación activa ya fue cerrada, sin habilitar cambios manuales inconsistentes.
+- El título del login utiliza un color claro explícito para mantener contraste sobre el fondo oscuro.
+
+### Validated
+
+- Migración y seed reproducibles ejecutados en Supabase local con Docker.
+- Registro inicial, inicio de sesión, cierre de sesión y protección de rutas.
+- Alta, consulta, edición, asignación, devolución y mantenimiento de Activos TI con Historial persistente.
+- Lint, TypeScript, compilación de producción y verificación funcional en navegador.
 
 ## 2026-07-13 - Cierre de Sprint 7.7
 

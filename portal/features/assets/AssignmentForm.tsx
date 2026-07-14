@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/Card"
 import type { Asset, AssetAssignment, AssetCatalogs } from "@/types/asset"
 
-import { assignmentAction, initialAssetActionState } from "./actions"
+import { initialAssetActionState } from "./action-state"
+import { assignmentAction } from "./actions"
 
 interface AssignmentFormProps {
   asset: Asset
@@ -78,4 +79,3 @@ export function AssignmentForm({ asset, assignment, catalogs }: AssignmentFormPr
     </Card>
   )
 }
-

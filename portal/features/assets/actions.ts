@@ -20,15 +20,7 @@ import {
   updateAsset,
 } from "@/services/asset.service"
 
-export interface AssetActionState {
-  message: string | null
-  success: boolean
-}
-
-export const initialAssetActionState: AssetActionState = {
-  message: null,
-  success: false,
-}
+import type { AssetActionState } from "./action-state"
 
 async function requireOperator() {
   const supabase = await createClient()

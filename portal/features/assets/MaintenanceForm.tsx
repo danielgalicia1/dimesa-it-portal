@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/Card"
 import type { Asset, AssetCatalogs, AssetMaintenance } from "@/types/asset"
 
-import { initialAssetActionState, maintenanceAction } from "./actions"
+import { initialAssetActionState } from "./action-state"
+import { maintenanceAction } from "./actions"
 
 interface MaintenanceFormProps {
   asset: Asset

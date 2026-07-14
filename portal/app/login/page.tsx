@@ -6,11 +6,10 @@ export default function LoginPage() {
       <div className="flex w-full flex-col items-center gap-6">
         <div className="text-center">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-300">DIMESA</p>
-          <h1 className="mt-2 text-3xl font-semibold text-foreground">IT Portal</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-slate-100">IT Portal</h1>
         </div>
         <LoginForm />
       </div>
     </main>
   )
 }
-

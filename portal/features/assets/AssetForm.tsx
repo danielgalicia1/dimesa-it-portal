@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/Card"
 import type { Asset, AssetCatalogs, AssetStatus } from "@/types/asset"
 
-import { initialAssetActionState, saveAssetAction } from "./actions"
+import { initialAssetActionState } from "./action-state"
+import { saveAssetAction } from "./actions"
 import { assetStatusLabels } from "./asset-status"
 
 interface AssetFormProps {
@@ -142,4 +143,3 @@ export function AssetForm({ asset, catalogs }: AssetFormProps) {
     </form>
   )
 }
-
