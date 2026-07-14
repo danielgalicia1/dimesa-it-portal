@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Pencil } from "lucide-react"
 import Link from "next/link"
 
 import { PropertyGrid } from "@/components/expedient/PropertyGrid"
@@ -9,57 +9,61 @@ import { EntityExpedient } from "@/components/entities/EntityExpedient"
 import { EntityHeader } from "@/components/entities/EntityHeader"
 import { EntityNavigation } from "@/components/entities/EntityNavigation"
 import { EntitySection } from "@/components/entities/EntitySection"
+import { EntityTimeline } from "@/components/entities/EntityTimeline"
 import { AppLayout } from "@/components/layout/AppLayout"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/EmptyState"
-import { ErrorState } from "@/components/ui/ErrorState"
 import { StatusBadge } from "@/components/ui/StatusBadge"
-import { useAssets } from "@/hooks/useAssets"
+import type { AssetCatalogs, AssetExpedientData } from "@/types/asset"
 
-import { assetStatusTones } from "./asset-status"
+import { AssignmentForm } from "./AssignmentForm"
+import { assetStatusLabels, assetStatusTones } from "./asset-status"
 import { expedientSections } from "./expedient-sections"
+import { MaintenanceForm } from "./MaintenanceForm"
 
 interface AssetExpedientProps {
-  assetCode: string
+  data: AssetExpedientData
+  catalogs: AssetCatalogs
+}
+const technicalLabels: Record<string, string> = {
+  processor: "Procesador",
+  ram_gb: "Memoria RAM (GB)",
+  storage: "Almacenamiento",
+  operating_system: "Sistema operativo",
+  ip_address: "Dirección IP",
+  technology: "Tecnología",
+  print_count: "Contador de impresiones",
+  size_inches: "Tamaño (pulgadas)",
+  resolution: "Resolución",
 }
 
-const unregisteredLocation = "Sin ubicación registrada"
+function formatDate(value: string | null) {
+  if (!value) return "No registrada"
+  return new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeStyle: "short" }).format(new Date(value))
+}
 
-export function AssetExpedient({ assetCode }: AssetExpedientProps) {
-  const { assets } = useAssets()
-  const asset = assets.find((item) => item.code === assetCode)
+function technicalEntries(profile: AssetExpedientData["asset"]["technicalProfile"]) {
+  if (!profile || Array.isArray(profile) || typeof profile !== "object") return []
+  return Object.entries(profile).map(([key, value]) => ({
+    key,
+    label: technicalLabels[key] ?? key,
+    value: typeof value === "object" ? JSON.stringify(value) : String(value),
+  }))
+}
 
-  if (!asset) {
-    return (
-      <AppLayout>
-        <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-          <ErrorState
-            title="Activo no encontrado"
-            description="No existe un activo registrado con el código solicitado."
-            action={
-              <Button asChild variant="outline">
-                <Link href="/assets">Volver a Activos TI</Link>
-              </Button>
-            }
-          />
-        </div>
-      </AppLayout>
-    )
-  }
+export function AssetExpedient({ data, catalogs }: AssetExpedientProps) {
+  const { asset, currentAssignment, activeMaintenance, history } = data
+  const hardware = technicalEntries(asset.technicalProfile)
 
   return (
     <AppLayout>
       <div className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
         <nav className="text-sm text-muted-foreground" aria-label="Ruta de navegación">
-          <Link href="/" className="transition-colors hover:text-foreground">
-            Inicio
-          </Link>
+          <Link href="/" className="transition-colors hover:text-foreground">Inicio</Link>
           <span className="mx-2" aria-hidden="true">/</span>
-          <Link href="/assets" className="transition-colors hover:text-foreground">
-            Activos TI
-          </Link>
+          <Link href="/assets" className="transition-colors hover:text-foreground">Activos TI</Link>
           <span className="mx-2" aria-hidden="true">/</span>
-          <span className="text-foreground" aria-current="page">Expediente</span>
+          <span className="text-foreground" aria-current="page">{asset.code}</span>
         </nav>
 
         <EntityExpedient
@@ -68,76 +72,105 @@ export function AssetExpedient({ assetCode }: AssetExpedientProps) {
               className="mt-6"
               name={asset.name}
               code={asset.code}
-              status={
-                <StatusBadge tone={assetStatusTones[asset.status]}>
-                  {asset.status}
-                </StatusBadge>
-              }
+              status={<StatusBadge tone={assetStatusTones[asset.status]}>{assetStatusLabels[asset.status]}</StatusBadge>}
               type={asset.type}
-              location={unregisteredLocation}
+              location={asset.location}
               summaryTitle="Resumen del activo"
               codeLabel="Código del activo"
               typeLabel="Tipo de activo"
               actions={
-                <Button asChild variant="outline" size="lg">
-                  <Link href="/assets">
-                    <ArrowLeft aria-hidden="true" />
-                    Volver a Activos TI
-                  </Link>
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild variant="outline" size="lg">
+                    <Link href={`/assets/${encodeURIComponent(asset.code)}/edit`}>
+                      <Pencil aria-hidden="true" /> Editar
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg">
+                    <Link href="/assets"><ArrowLeft aria-hidden="true" /> Volver</Link>
+                  </Button>
+                </div>
               }
             />
           }
           navigation={
             <EntityNavigation
               className="mt-6"
-              items={expedientSections.map((section) => ({
-                id: section.id,
-                label: section.label,
-                active: section.enabled,
-              }))}
+              items={expedientSections.map((section) => ({ id: section.id, label: section.label, active: section.enabled }))}
             />
           }
         >
           <div className="mt-6 space-y-6">
-            <EntitySection
-              id="informacion-general"
-              headingId="informacion-general-titulo"
-              title="Información General"
-              description="Datos principales de identificación y situación actual del activo."
-            >
+            <EntitySection id="informacion-general" headingId="informacion-general-titulo" title="Información General" description="Datos principales de identificación y situación actual del activo.">
               <PropertyGrid>
                 <PropertyItem label="Nombre" value={asset.name} />
                 <PropertyItem label="Código" value={asset.code} />
-                <PropertyItem
-                  label="Estado"
-                  value={
-                    <StatusBadge tone={assetStatusTones[asset.status]}>
-                      {asset.status}
-                    </StatusBadge>
-                  }
-                />
+                <PropertyItem label="Estado" value={<StatusBadge tone={assetStatusTones[asset.status]}>{assetStatusLabels[asset.status]}</StatusBadge>} />
                 <PropertyItem label="Tipo de activo" value={asset.type} />
-                <PropertyItem label="Ubicación" value={unregisteredLocation} />
-                <PropertyItem label="Usuario asignado" value={asset.responsible} />
+                <PropertyItem label="Marca y modelo" value={`${asset.brand} ${asset.model}`} />
+                <PropertyItem label="Número de serie" value={asset.serialNumber ?? "No registrado"} />
+                <PropertyItem label="Ubicación" value={asset.location} />
+                <PropertyItem label="Área" value={asset.area ?? "Sin área"} />
+                <PropertyItem label="Proveedor" value={asset.provider ?? "Sin proveedor"} />
+                <PropertyItem label="Fecha de adquisición" value={asset.acquiredOn ?? "No registrada"} />
               </PropertyGrid>
             </EntitySection>
 
-            {expedientSections
-              .filter((section) => !section.enabled)
-              .map((section) => (
-                <EntitySection
-                  key={section.id}
-                  id={section.id}
-                  headingId={`${section.id}-titulo`}
-                  title={section.label}
-                >
-                  <EmptyState
-                    title={section.label}
-                    description="Esta sección estará disponible en próximos Sprint."
-                  />
-                </EntitySection>
-              ))}
+            <EntitySection id="usuario-asignado" headingId="usuario-asignado-titulo" title="Usuario Asignado" description="Asignación vigente y proceso de devolución o reasignación.">
+              {currentAssignment ? (
+                <PropertyGrid className="mb-5">
+                  <PropertyItem label="Usuario" value={currentAssignment.personName} />
+                  <PropertyItem label="Fecha de asignación" value={formatDate(currentAssignment.assignedAt)} />
+                  <PropertyItem label="Notas" value={currentAssignment.notes ?? "Sin notas"} />
+                </PropertyGrid>
+              ) : null}
+              <AssignmentForm asset={asset} assignment={currentAssignment} catalogs={catalogs} />
+            </EntitySection>
+
+            <EntitySection id="hardware" headingId="hardware-titulo" title="Hardware" description="Perfil técnico aplicable al tipo de activo.">
+              {hardware.length ? (
+                <PropertyGrid>{hardware.map((item) => <PropertyItem key={item.key} label={item.label} value={item.value} />)}</PropertyGrid>
+              ) : (
+                <EmptyState title="Sin perfil técnico" description="Edita el activo para registrar sus características técnicas." />
+              )}
+            </EntitySection>
+
+            <EntitySection id="mantenimiento" headingId="mantenimiento-titulo" title="Mantenimiento" description="Apertura, seguimiento y cierre de trabajos preventivos o correctivos.">
+              {activeMaintenance ? (
+                <PropertyGrid className="mb-5">
+                  <PropertyItem label="Tipo" value={activeMaintenance.type === "preventive" ? "Preventivo" : "Correctivo"} />
+                  <PropertyItem label="Motivo" value={activeMaintenance.reason} />
+                  <PropertyItem label="Inicio" value={formatDate(activeMaintenance.startedAt)} />
+                  <PropertyItem label="Proveedor" value={activeMaintenance.providerName ?? "Interno"} />
+                </PropertyGrid>
+              ) : null}
+              <MaintenanceForm asset={asset} maintenance={activeMaintenance} catalogs={catalogs} />
+            </EntitySection>
+
+            <EntitySection id="historial" headingId="historial-titulo" title="Historial" description="Registro automático e inmutable de acciones relevantes.">
+              <div className="space-y-3">
+                {history.length ? history.map((event) => (
+                  <EntityTimeline
+                    key={event.id}
+                    title={event.description}
+                    description={`${event.actorName} · ${event.eventType}`}
+                    timestamp={formatDate(event.createdAt)}
+                    indicator={<span className="block size-2.5 rounded-full bg-blue-400" aria-hidden="true" />}
+                  >
+                    {event.previousStatus || event.newStatus ? (
+                      <p className="text-xs text-muted-foreground">
+                        {event.previousStatus ? assetStatusLabels[event.previousStatus] : "Inicio"} → {event.newStatus ? assetStatusLabels[event.newStatus] : "Sin cambio"}
+                      </p>
+                    ) : null}
+                  </EntityTimeline>
+                )) : <EmptyState title="Sin eventos" description="El Historial se generará automáticamente con las operaciones del activo." />}
+              </div>
+            </EntitySection>
+
+            {expedientSections.filter((section) => !section.enabled).map((section) => (
+              <EntitySection key={section.id} id={section.id} headingId={`${section.id}-titulo`} title={section.label}>
+                <EmptyState title={section.label} description="La base de datos de esta sección está preparada; su interfaz se implementará en un Sprint posterior." />
+              </EntitySection>
+            ))}
           </div>
         </EntityExpedient>
       </div>

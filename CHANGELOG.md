@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-07-13 - Sprint 7.8 (En progreso)
+
+### Added
+
+- ADR-003 para adoptar Supabase como plataforma oficial de datos.
+- Configuración local, migración inicial y seed reproducible de Supabase.
+- Modelo relacional compartido con perfiles, roles, personas, áreas, ubicaciones, proveedores y tipos de Activo TI.
+- Persistencia para Activos, asignaciones, mantenimientos e Historial inmutable.
+- Modelado inicial de las trece secciones del Expediente del Activo.
+- Supabase Auth, sesiones SSR y políticas Row Level Security.
+- Formularios de alta, edición, asignación, devolución, apertura y cierre de mantenimiento.
+- Búsqueda y filtros funcionales en el listado de Activos TI.
+
+### Changed
+
+- `asset.service.ts` dejó de consumir Mock Data y utiliza Supabase mediante la frontera de servicios.
+- El Dashboard enlaza la acción de registrar un Activo TI con el flujo persistente.
+- El Expediente habilita Información General, Usuario Asignado, Hardware, Mantenimiento e Historial.
+
+### Pending validation
+
+- Ejecución de migraciones y seeds en Supabase local cuando Docker Desktop esté disponible.
+
+## 2026-07-13 - Cierre de Sprint 7.7
+
+### Changed
+
+- Se cerró formalmente el Sprint 7.7 como completado.
+- Se alinearon el estado actual, el roadmap, el Dashboard y el README del portal.
+- El Sprint 7.8 quedó registrado como pendiente de definición y sin alcance funcional autorizado.
+
+### Validated
+
+- Arquitectura canónica de carpetas y responsabilidades.
+- Ruta dinámica y navegación del Expediente del Activo.
+- Framework genérico de entidades y compatibilidad de los adaptadores del Expediente.
+- Calidad estática y compilación de producción del portal.
+
 ## 2026-07-07 - Sprint 7.7
 
 ### Added

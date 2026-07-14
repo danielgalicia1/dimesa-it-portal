@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from "lucide-react"
+import Link from "next/link"
 
 import { ActionBar } from "@/components/ui/ActionBar"
 import { Button } from "@/components/ui/button"
@@ -44,10 +45,10 @@ const alertDotStyles: Record<DashboardTone, string> = {
 }
 
 const quickActions = [
-  { label: "Registrar equipo", icon: Laptop },
-  { label: "Registrar licencia", icon: ShieldCheck },
-  { label: "Registrar proveedor", icon: Building2 },
-  { label: "Registrar mantenimiento", icon: CalendarClock },
+  { label: "Registrar activo", icon: Laptop, href: "/assets/new" },
+  { label: "Registrar licencia", icon: ShieldCheck, href: null },
+  { label: "Registrar proveedor", icon: Building2, href: null },
+  { label: "Registrar mantenimiento", icon: CalendarClock, href: null },
 ]
 
 export function Dashboard() {
@@ -96,7 +97,7 @@ export function Dashboard() {
         <Card className="mt-10" title="Estado del Proyecto">
           <InfoGrid className="sm:grid-cols-2 lg:grid-cols-4">
             <InfoItem label="Versión" value={projectStatus.version} />
-            <InfoItem label="Sprint actual" value={projectStatus.sprint} />
+            <InfoItem label="Último sprint" value={projectStatus.sprint} />
             <InfoItem
               label="Estado"
               value={
@@ -197,26 +198,43 @@ export function Dashboard() {
               <ActionBar className="grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {quickActions.map((action) => {
                   const Icon = action.icon
-                  return (
-                    <Button
-                      key={action.label}
-                      type="button"
-                      variant="outline"
-                      size="lg"
-                      className="h-11 w-full justify-start border-white/10 bg-white/[0.03] px-3 hover:border-blue-400/40 hover:bg-blue-400/10"
-                    >
+                  const content = (
+                    <>
                       <span className="mr-1 flex size-7 items-center justify-center rounded-md bg-blue-400/10 text-blue-300">
                         <Icon className="size-4" aria-hidden="true" />
                       </span>
                       {action.label}
                       <Plus className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />
+                    </>
+                  )
+
+                  return action.href ? (
+                    <Button
+                      key={action.label}
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="h-11 w-full justify-start border-white/10 bg-white/[0.03] px-3 hover:border-blue-400/40 hover:bg-blue-400/10"
+                    >
+                      <Link href={action.href}>{content}</Link>
+                    </Button>
+                  ) : (
+                    <Button
+                      key={action.label}
+                      type="button"
+                      variant="outline"
+                      size="lg"
+                      disabled
+                      className="h-11 w-full justify-start border-white/10 bg-white/[0.03] px-3"
+                    >
+                      {content}
                     </Button>
                   )
                 })}
               </ActionBar>
               <div className="mt-5 flex items-start gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-100/80">
                 <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-                Las acciones de demostración son únicamente visuales y no escriben en una base de datos.
+                Activos TI ya utiliza el flujo de datos persistente; las demás acciones se habilitarán en sus Sprint correspondientes.
               </div>
             </Card>
           </section>

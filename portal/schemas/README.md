@@ -1,8 +1,8 @@
 # Schemas
 
-Esta carpeta está reservada para esquemas compartidos de validación y contratos de entrada o salida.
+Esta carpeta contiene los esquemas Zod compartidos de validación y contratos de entrada o salida.
 
-No contiene esquemas todavía. Cuando se incorporen deberán:
+Los esquemas incorporados deberán:
 
 - Representar reglas de validación, no lógica de negocio.
 - Mantener correspondencia con los tipos públicos del portal.

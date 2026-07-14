@@ -700,3 +700,20 @@ La arquitectura base del Expediente del Activo quedó implementada con las sigui
 - Ubicación mostrada temporalmente como no registrada porque el mock actual no contiene ese campo.
 
 No se implementaron formularios, mutaciones, persistencia, carga de archivos ni lógica interna de las secciones pendientes.
+
+## Estado de implementación - Sprint 7.8
+
+El Sprint 7.8 fue autorizado para convertir Activos TI en el primer flujo vertical persistente del portal:
+
+- Supabase/PostgreSQL como plataforma central de datos.
+- Supabase Auth, perfiles y roles mínimos del portal.
+- Row Level Security en todas las tablas expuestas.
+- Alta, listado, búsqueda, filtros, consulta y edición de Activos TI.
+- Perfil técnico inicial almacenado como estructura tipada por Perfil de Activo.
+- Asignación, devolución y reasignación con una única asignación vigente.
+- Apertura y cierre de mantenimientos con transiciones de estado.
+- Historial automático e inmutable generado desde la base de datos.
+- Modelado físico inicial de Software, Licencias, Garantías, Documentos, Evidencias, Bitácora, Relaciones y Observaciones.
+- Bucket privado preparado para archivos del expediente.
+
+Las interfaces detalladas de las secciones modeladas pero todavía no habilitadas se implementarán en Sprint posteriores. La validación local de migraciones y seeds requiere que Docker Desktop esté disponible.

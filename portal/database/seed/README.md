@@ -1,8 +1,8 @@
 # Database Seed
 
-Esta carpeta está reservada para datos iniciales controlados de la futura base de datos.
+Esta carpeta se conserva como referencia de arquitectura.
 
-No existe conexión a base de datos en el Sprint 7.7. Los futuros seeds deberán:
+Desde Sprint 7.8, los seeds ejecutables viven en `portal/supabase/seed.sql` para ser compatibles con Supabase CLI. Los seeds deberán:
 
 - Ser deterministas e idempotentes.
 - Excluir credenciales y datos sensibles.

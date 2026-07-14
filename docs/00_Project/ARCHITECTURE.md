@@ -25,6 +25,10 @@ portal/
 ├── schemas/
 ├── database/
 │   └── seed/
+├── supabase/
+│   ├── migrations/
+│   ├── config.toml
+│   └── seed.sql
 ├── config/
 ├── constants/
 ├── lib/
@@ -100,7 +104,7 @@ Contiene hooks compartidos o hooks públicos asociados con Providers. Los hooks 
 
 ### `portal/services`
 
-Define la frontera de acceso a datos. Actualmente puede leer mocks; posteriormente podrá integrar API REST, base de datos o Query Engine sin cambiar los consumidores.
+Define la frontera de acceso a datos. Desde Sprint 7.8 consume Supabase/PostgreSQL mediante clientes de servidor. Una futura API REST o Query Engine deberá conservar esta frontera sin cambiar los consumidores visuales.
 
 Los componentes no deben importar fuentes de datos directamente.
 
@@ -114,7 +118,13 @@ Reservada para esquemas compartidos de validación de entradas, formularios y co
 
 ### `portal/database/seed`
 
-Reservada para datos iniciales deterministas de la futura base de datos. Los seeds permanecerán separados de los mocks de interfaz y nunca incluirán secretos.
+Se conserva como referencia de compatibilidad. Los seeds ejecutables de Supabase viven en `portal/supabase/seed.sql`, permanecen separados de los datos de interfaz y nunca incluyen secretos.
+
+### `portal/supabase`
+
+Contiene la infraestructura ejecutable de la plataforma de datos: configuración local, migraciones SQL y seeds reproducibles. Es la fuente de verdad del esquema PostgreSQL y no contiene credenciales.
+
+Las migraciones habilitan Row Level Security y definen las políticas de acceso. Los tipos TypeScript derivados del esquema viven en `portal/types/database.ts`.
 
 ### `portal/config`
 
@@ -169,7 +179,7 @@ Dependencias prohibidas:
 El flujo oficial es unidireccional:
 
 ```text
-Fuente temporal o externa
+Supabase/PostgreSQL
         ↓
 Service
         ↓
@@ -185,8 +195,6 @@ Componentes de presentación
 Ejemplo actual:
 
 ```text
-features/assets/mock-data.ts
-        ↓
 asset.service.ts
         ↓
 AssetProvider.tsx
@@ -250,6 +258,6 @@ El código se escribe en inglés. La interfaz y la documentación se escriben en
 
 - No crear dos componentes con la misma responsabilidad.
 - Mantener adaptadores solo cuando eviten romper consumidores existentes.
-- No conectar una base de datos hasta que exista un Sprint autorizado.
+- Conectar la base de datos únicamente desde Services o Server Actions autorizadas y documentadas.
 - No introducir librerías de estado o validación sin decisión documentada.
 - Ejecutar ESLint, TypeScript y build antes de cerrar cada Sprint.

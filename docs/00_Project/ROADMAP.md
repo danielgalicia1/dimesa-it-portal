@@ -17,23 +17,28 @@ Consolidar el registro cronológico de los Sprint realizados y mantener visible 
 | Sprint 7.5 | Completado | Especificación funcional del Expediente del Activo. |
 | Sprint 7.5.1 | Completado | Localización inicial de la interfaz al Español (México). |
 | Sprint 7.6 | Completado | Design System empresarial y componentes del Expediente. |
-| Sprint 7.7 | En progreso | Arquitectura base del Expediente y consolidación del framework genérico de entidades. |
+| Sprint 7.7 | Completado | Arquitectura base del Expediente y consolidación del framework genérico de entidades. |
+
+## Cierre más reciente
+
+- **Sprint:** 7.7 - Consolidación de la Arquitectura Base.
+- **Fecha de cierre:** 13 de julio de 2026.
+- **Resultado:** arquitectura canónica validada, expediente navegable y framework genérico de entidades consolidado.
+- **Siguiente decisión:** definir y autorizar el alcance funcional del Sprint 7.8.
 
 ## Sprint pendiente
 
 | Sprint | Estado | Alcance |
 |---|---|---|
-| Sprint 7.8 | Pendiente de definición | Se definirá después de validar la arquitectura consolidada y priorizar la siguiente sección funcional. |
+| Sprint 7.8 | En progreso | Plataforma Supabase y flujo completo de alta, consulta, edición, asignación, mantenimiento e Historial de Activos TI. |
 
 ## Horizonte posterior
 
 Los siguientes bloques permanecen planificados, pero aún no tienen número de Sprint autorizado:
 
 - Implementación progresiva de las secciones del Expediente.
-- Validaciones mediante schemas compartidos.
-- Autenticación y autorización.
-- API REST o Query Engine.
-- Persistencia en base de datos.
+- Interfaces de Software, Licencias, Garantías, Documentos, Evidencias, Bitácora, Relaciones y Observaciones.
+- Query Engine y consultas operativas transversales.
 - Auditoría y trazabilidad avanzada.
 - Pruebas automatizadas de componentes, hooks y servicios.
 

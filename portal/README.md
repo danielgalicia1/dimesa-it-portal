@@ -31,7 +31,7 @@ El sistema permitirá administrar:
 | Módulo | Estado |
 |----------|---------|
 | Dashboard | ✅ Implementado |
-| Activos TI | 🟡 En análisis |
+| Activos TI | 🟡 Sprint 7.8; flujo persistente en implementación |
 | Licencias | ⏳ Pendiente |
 | Proveedores | ⏳ Pendiente |
 | Credenciales | ⏳ Pendiente |
@@ -47,12 +47,12 @@ El sistema permitirá administrar:
 - TypeScript
 - Tailwind CSS
 - shadcn/ui
+- Supabase / PostgreSQL
 - Git
 - GitHub
 
 Próximamente:
 
-- Supabase
 - Google Workspace API
 - Vercel
 
@@ -156,20 +156,8 @@ Cada nueva funcionalidad seguirá este proceso:
 
 # Roadmap
 
-Sprint 5
-- ✅ Dashboard
+- **Sprint actual:** 7.8 - Activos TI Funcional y Plataforma de Datos.
+- **Estado:** en progreso desde el 13 de julio de 2026.
+- **Alcance:** Supabase/PostgreSQL y primer flujo vertical persistente de Activos TI.
 
-Sprint 6
-- 🟡 Activos TI
-
-Sprint 7
-- 🎨 Diseño del módulo Activos
-
-Sprint 8
-- 💻 Implementación del módulo Activos
-
-Sprint 9
-- 🗄️ Base de datos (Supabase)
-
-Sprint 10
-- 🔗 Integración con Supabase
+Consulta el [roadmap oficial](../docs/00_Project/ROADMAP.md) para conocer el historial y los bloques posteriores.

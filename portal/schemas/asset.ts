@@ -1,0 +1,88 @@
+import { z } from "zod"
+
+const optionalUuid = z
+  .union([z.uuid(), z.literal("")])
+  .transform((value) => value || null)
+
+const optionalDate = z
+  .union([z.iso.date(), z.literal("")])
+  .transform((value) => value || null)
+
+const optionalMoney = z.preprocess(
+  (value) => value === "" || value === null ? null : Number(value),
+  z.number().nonnegative().nullable()
+)
+
+export const assetFormSchema = z.object({
+  id: optionalUuid.optional(),
+  inventoryNumber: z.string().trim().min(3).max(40),
+  name: z.string().trim().min(3).max(160),
+  assetTypeId: z.uuid(),
+  brand: z.string().trim().min(1).max(100),
+  model: z.string().trim().min(1).max(120),
+  serialNumber: z.string().trim().max(120).optional().transform((value) => value || null),
+  status: z.enum([
+    "reception",
+    "registered",
+    "preparing",
+    "available",
+    "assigned",
+    "maintenance",
+    "reassignment",
+    "replacement",
+    "retired",
+  ]),
+  locationId: z.uuid(),
+  areaId: optionalUuid,
+  acquisitionProviderId: optionalUuid,
+  acquiredOn: optionalDate,
+  acquisitionCost: optionalMoney,
+  processor: z.string().trim().max(160).optional().transform((value) => value || null),
+  ramGb: z.preprocess(
+    (value) => value === "" || value === null ? null : Number(value),
+    z.number().int().nonnegative().nullable()
+  ),
+  storage: z.string().trim().max(160).optional().transform((value) => value || null),
+  operatingSystem: z.string().trim().max(160).optional().transform((value) => value || null),
+  ipAddress: z.string().trim().max(64).optional().transform((value) => value || null),
+})
+
+export const assignmentSchema = z.object({
+  assetId: z.uuid(),
+  assetCode: z.string().trim().min(1),
+  personId: z.uuid(),
+  locationId: optionalUuid,
+  notes: z.string().trim().max(1000).optional().transform((value) => value || null),
+})
+
+export const closeAssignmentSchema = z.object({
+  assignmentId: z.uuid(),
+  assetCode: z.string().trim().min(1),
+  closeStatus: z.enum(["returned", "reassigned"]),
+  closeReason: z.string().trim().min(3).max(1000),
+})
+
+export const maintenanceSchema = z.object({
+  assetId: z.uuid(),
+  assetCode: z.string().trim().min(1),
+  type: z.enum(["preventive", "corrective"]),
+  reason: z.string().trim().min(5).max(2000),
+  providerId: optionalUuid,
+  expectedReturnOn: optionalDate,
+})
+
+export const closeMaintenanceSchema = z.object({
+  maintenanceId: z.uuid(),
+  assetCode: z.string().trim().min(1),
+  diagnosis: z.string().trim().min(5).max(3000),
+  workPerformed: z.string().trim().min(5).max(3000),
+  resultStatus: z.enum(["available", "assigned", "retired"]),
+  cost: optionalMoney,
+  nextMaintenanceOn: optionalDate,
+})
+
+export type AssetFormInput = z.infer<typeof assetFormSchema>
+export type AssignmentInput = z.infer<typeof assignmentSchema>
+export type CloseAssignmentInput = z.infer<typeof closeAssignmentSchema>
+export type MaintenanceInput = z.infer<typeof maintenanceSchema>
+export type CloseMaintenanceInput = z.infer<typeof closeMaintenanceSchema>

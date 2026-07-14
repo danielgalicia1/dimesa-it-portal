@@ -2,23 +2,27 @@
 
 ## Sprint actual
 
-- **Sprint:** 7.7 - Consolidación de la Arquitectura Base
+- **Sprint:** 7.8 - Activos TI Funcional y Plataforma de Datos
 - **Estado:** En progreso
+- **Fecha de inicio:** 13 de julio de 2026
 
 ## Seguimiento
 
-- **Última funcionalidad implementada:** framework genérico de entidades y arquitectura base consolidada.
-- **Próximo Sprint:** 7.8.
+- **Último Sprint cerrado:** 7.7 - Consolidación de la Arquitectura Base.
+- **Alcance autorizado:** Supabase/PostgreSQL como plataforma central y Activos TI como primer flujo vertical persistente.
+- **Estado de implementación:** migraciones, integración y flujo funcional en construcción; validación local pendiente de Docker.
 
 ## Decisiones arquitectónicas implementadas
 
 - React Context y custom hooks como primera capa de gestión de estado.
 - `AssetProvider` limitado a la ruta de Activos TI para mantener el estado cerca de sus consumidores.
 - Acceso a los activos centralizado mediante `asset.service.ts`.
-- Mock Data conservado como origen temporal, sin API ni base de datos.
+- Supabase/PostgreSQL adoptado como plataforma de datos oficial mediante ADR-003.
 - Contrato `Asset` centralizado en la capa global de tipos.
 - Pantalla de Activos desacoplada del origen de datos mediante `useAssets`.
-- Frontera de servicio preparada para sustituir Mock Data por API, base de datos o un Query Engine sin cambiar los consumidores.
+- Frontera de servicios conectada a Supabase mediante clientes de servidor y Server Actions validadas con Zod.
+- Autenticación basada en Supabase Auth y autorización en profundidad mediante Row Level Security.
+- Migraciones y seeds versionados en `portal/supabase`.
 - Componentes visuales globales centralizados en `components/ui`.
 - Patrones funcionales del Expediente centralizados en `components/expedient`.
 - Compatibilidad de `AppCard` conservada mediante el componente base `Card`.

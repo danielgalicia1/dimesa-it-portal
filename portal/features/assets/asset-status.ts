@@ -1,8 +1,25 @@
 import type { StatusTone } from "@/components/ui/StatusBadge"
 import type { AssetStatus } from "@/types/asset"
 
+export const assetStatusLabels: Record<AssetStatus, string> = {
+  reception: "Recepción",
+  registered: "Registrado",
+  preparing: "En preparación",
+  available: "Disponible",
+  assigned: "Asignado",
+  maintenance: "En mantenimiento",
+  reassignment: "En reasignación",
+  replacement: "En cambio",
+  retired: "Baja",
+}
 export const assetStatusTones: Record<AssetStatus, StatusTone> = {
-  Disponible: "success",
-  Asignado: "info",
-  Mantenimiento: "warning",
+  reception: "neutral",
+  registered: "info",
+  preparing: "warning",
+  available: "success",
+  assigned: "info",
+  maintenance: "warning",
+  reassignment: "warning",
+  replacement: "critical",
+  retired: "neutral",
 }

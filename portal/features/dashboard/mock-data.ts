@@ -40,9 +40,9 @@ export interface ProjectStatus {
 
 export const projectStatus: ProjectStatus = {
   version: "0.1 Alpha",
-  sprint: "7.7",
+  sprint: "7.8",
   status: "En progreso",
-  architecture: "Features + Entidades",
+  architecture: "Features + Supabase",
 }
 
 export const summaryItems: SummaryItem[] = [
