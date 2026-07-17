@@ -15,7 +15,7 @@ export interface Asset {
   readonly model: string
   readonly serialNumber: string | null
   readonly status: AssetStatus
-  readonly locationId: string
+  readonly locationId: string | null
   readonly location: string
   readonly areaId: string | null
   readonly area: string | null
@@ -23,6 +23,11 @@ export interface Asset {
   readonly provider: string | null
   readonly acquiredOn: string | null
   readonly acquisitionCost: number | null
+  readonly operationNotes: string | null
+  readonly retirementReason: string | null
+  readonly retirementNotes: string | null
+  readonly retiredAt: string | null
+  readonly retiredBy: string | null
   readonly technicalProfile: Json
   readonly responsibleId: string | null
   readonly responsible: string
@@ -56,6 +61,7 @@ export interface AssetMaintenance {
   readonly id: string
   readonly type: MaintenanceType
   readonly status: MaintenanceStatus
+  readonly previousStatus: AssetStatus
   readonly requestedAt: string
   readonly startedAt: string | null
   readonly expectedReturnOn: string | null

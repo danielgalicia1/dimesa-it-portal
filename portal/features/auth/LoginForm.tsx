@@ -18,7 +18,7 @@ export function LoginForm() {
     <Card
       className="w-full max-w-md"
       title="Acceso al portal"
-      description="Usa tu cuenta autorizada de DIMESA IT Portal. El primer registro del entorno inicializa al administrador."
+      description="Usa tu cuenta autorizada de DIMESA IT Portal. El primer registro del entorno inicializa al superadministrador."
     >
       <form action={action} className="mt-6 space-y-4">
         <label className="block text-sm font-medium text-foreground">

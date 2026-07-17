@@ -230,7 +230,7 @@ Props principales: `title`, `description`, `timestamp`, `indicator`, `children` 
 ```tsx
 <TimelineCard
   title="Activo asignado"
-  description="Asignado al área de Finanzas."
+  description="Asignado al área de Sistemas."
   timestamp="Hoy, 09:42"
 />
 ```

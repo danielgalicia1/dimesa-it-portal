@@ -91,6 +91,7 @@ Ejemplos actuales:
 
 - `features/dashboard`
 - `features/assets`
+- `features/users`
 
 Una Feature puede consumir componentes, hooks y tipos globales. No debe ser importada por `components/ui` ni por otra Feature salvo que exista una decisión arquitectónica documentada.
 

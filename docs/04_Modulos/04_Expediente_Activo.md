@@ -57,12 +57,14 @@ Listado de Activos TI
 Expediente del Activo
         |
         +-- Información General
+        +-- Operación
         +-- Usuario Asignado
         +-- Hardware
         +-- Software
         +-- Licencias
         +-- Garantías
         +-- Mantenimiento
+        +-- Baja
         +-- Historial
         +-- Documentos
         +-- Evidencias
@@ -102,8 +104,8 @@ Datos comunes a todos los Activos TI, independientemente de su perfil técnico.
 | Modelo | Texto | Sí | Sí | Registro de Activos TI |
 | Número de serie | Texto | Sí | Sí | Etiqueta o fabricante |
 | Estado | Catálogo | Sí | Sí, mediante transición | Ciclo de vida del activo |
-| Ubicación | Relación | Sí | Sí | Catálogo de ubicaciones |
-| Área | Relación | Condicional | Sí | Catálogo organizacional |
+| Ubicación | Relación | No; opcional durante el alta | Sí | Alta, asignación u Operación |
+| Área | Relación | No durante el alta | Sí, mediante proceso | Usuario asignado u Operación |
 | Proveedor de adquisición | Relación | No | Sí | Expediente del proveedor |
 | Fecha de adquisición | Fecha | No | Sí | Factura/registro de compra |
 | Costo de adquisición | Decimal/moneda | No | Sí | Factura/registro de compra |
@@ -122,13 +124,14 @@ Tipo de Activo, Ubicación, Área, Proveedor, Usuario, Garantía, Documento e Hi
 - El tipo de activo no podrá cambiar si invalida información técnica o relaciones existentes sin confirmación y trazabilidad.
 - El costo no podrá ser negativo y deberá conservar su moneda.
 - La fecha de adquisición no podrá ser posterior a la fecha actual.
+- El estado `En operación` requerirá Ubicación y Área, y no podrá coexistir con una asignación personal vigente.
 
 ### Casos de uso
 
 - Registrar e identificar un nuevo Activo TI.
 - Consultar su estado, ubicación y datos de compra.
 - Actualizar información administrativa autorizada.
-- Iniciar una asignación, mantenimiento, reasignación o baja.
+- Iniciar una asignación, puesta en operación, mantenimiento, reasignación o baja.
 
 ## 2. Usuario Asignado
 
@@ -717,3 +720,16 @@ El Sprint 7.8 quedó completado el 14 de julio de 2026 y convirtió Activos TI e
 - Bucket privado preparado para archivos del expediente.
 
 Las migraciones y el seed se ejecutaron en Supabase local. También se validaron autenticación, rutas protegidas y los flujos persistentes habilitados del Expediente. Las interfaces detalladas de las secciones modeladas pero todavía no habilitadas se implementarán en Sprint posteriores expresamente autorizados.
+
+## Estado de implementación - Sprint 7.9
+
+El Sprint 7.9 quedó completado el 17 de julio de 2026 y cerró las operaciones básicas del inventario:
+
+- El alta inicial acepta una Ubicación opcional, no solicita Área y registra automáticamente el estado `Registrado`.
+- El catálogo de Usuarios asignables permite alta, consulta, edición, desactivación y reactivación.
+- La baja del activo es un proceso dedicado, definitivo y restringido a Superadministrador, Administrador o Responsable de TI.
+- Una asignación o mantenimiento vigente bloquean la baja hasta que el proceso sea cerrado.
+- El motivo, las observaciones, la fecha y el actor permanecen trazables mediante datos del activo e Historial inmutable.
+- El estado `En operación` permite registrar activos compartidos o de infraestructura con Ubicación y Área, sin crear una asignación personal ficticia.
+- La sección Operación permite colocar, reubicar y retirar estos activos, y cada movimiento genera un evento específico en el Historial.
+- Un activo puede entrar a mantenimiento desde `En operación` y regresar conservando su ubicación operativa.

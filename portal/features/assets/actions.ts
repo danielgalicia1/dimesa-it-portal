@@ -10,6 +10,9 @@ import {
   closeAssignmentSchema,
   closeMaintenanceSchema,
   maintenanceSchema,
+  operationPlacementSchema,
+  operationRemovalSchema,
+  retireAssetSchema,
 } from "@/schemas/asset"
 import {
   assignAsset,
@@ -17,12 +20,15 @@ import {
   closeMaintenance,
   createAsset,
   openMaintenance,
+  placeAssetInOperation,
+  removeAssetFromOperation,
+  retireAsset,
   updateAsset,
 } from "@/services/asset.service"
 
 import type { AssetActionState } from "./action-state"
 
-async function requireOperator() {
+async function requireOperator(allowedRoles?: readonly string[]) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -44,7 +50,28 @@ async function requireOperator() {
     throw new Error("Tu perfil es de consulta y no puede modificar Activos TI.")
   }
 
+  if (allowedRoles && !allowedRoles.includes(profile.role)) {
+    throw new Error("Solo un Superadministrador, Administrador o Responsable de TI puede dar de baja un activo.")
+  }
+
   return user.id
+}
+
+function retirementErrorMessage(error: unknown) {
+  const message = error instanceof Error ? error.message : "No fue posible dar de baja el activo."
+  if (message.includes("active assignment")) return "Cierra la asignación vigente antes de dar de baja el activo."
+  if (message.includes("active maintenance")) return "Cierra el mantenimiento vigente antes de dar de baja el activo."
+  if (message.includes("Invalid asset status transition")) return "El estado actual no permite dar de baja el activo."
+  return message
+}
+
+function operationErrorMessage(error: unknown) {
+  const message = error instanceof Error ? error.message : "No fue posible actualizar la operación del activo."
+  if (message.includes("active assignment")) return "Cierra la asignación vigente antes de poner el activo en operación."
+  if (message.includes("active maintenance")) return "Cierra el mantenimiento vigente antes de poner el activo en operación."
+  if (message.includes("requires a location and area")) return "Selecciona una ubicación y un área para poner el activo en operación."
+  if (message.includes("Invalid asset status transition")) return "El estado actual no permite actualizar la operación del activo."
+  return message
 }
 
 function validationMessage(issues: readonly { message: string }[]) {
@@ -139,4 +166,54 @@ export async function maintenanceAction(
 
   revalidatePath(`/assets/${encodeURIComponent(assetCode)}`)
   redirect(`/assets/${encodeURIComponent(assetCode)}#mantenimiento`)
+}
+
+export async function retireAssetAction(
+  _previousState: AssetActionState,
+  formData: FormData
+): Promise<AssetActionState> {
+  const parsed = retireAssetSchema.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) {
+    return { success: false, message: validationMessage(parsed.error.issues) }
+  }
+
+  try {
+    const actorId = await requireOperator(["superadmin", "administrator", "it_manager"])
+    await retireAsset(parsed.data, actorId)
+  } catch (error) {
+    return { success: false, message: retirementErrorMessage(error) }
+  }
+
+  revalidatePath("/assets")
+  revalidatePath(`/assets/${encodeURIComponent(parsed.data.assetCode)}`)
+  redirect(`/assets/${encodeURIComponent(parsed.data.assetCode)}#baja-activo`)
+}
+
+export async function operationAction(
+  _previousState: AssetActionState,
+  formData: FormData
+): Promise<AssetActionState> {
+  const intent = formData.get("intent")
+  let assetCode: string
+
+  try {
+    const actorId = await requireOperator()
+    if (intent === "remove") {
+      const parsed = operationRemovalSchema.safeParse(Object.fromEntries(formData))
+      if (!parsed.success) return { success: false, message: validationMessage(parsed.error.issues) }
+      await removeAssetFromOperation(parsed.data, actorId)
+      assetCode = parsed.data.assetCode
+    } else {
+      const parsed = operationPlacementSchema.safeParse(Object.fromEntries(formData))
+      if (!parsed.success) return { success: false, message: validationMessage(parsed.error.issues) }
+      await placeAssetInOperation(parsed.data, actorId)
+      assetCode = parsed.data.assetCode
+    }
+  } catch (error) {
+    return { success: false, message: operationErrorMessage(error) }
+  }
+
+  revalidatePath("/assets")
+  revalidatePath(`/assets/${encodeURIComponent(assetCode)}`)
+  redirect(`/assets/${encodeURIComponent(assetCode)}#operacion`)
 }

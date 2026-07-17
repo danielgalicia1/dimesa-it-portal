@@ -31,7 +31,8 @@ El sistema permitirá administrar:
 | Módulo | Estado |
 |----------|---------|
 | Dashboard | ✅ Implementado |
-| Activos TI | ✅ Sprint 7.8; flujo persistente implementado |
+| Activos TI | ✅ Sprint 7.9; alta, asignación, operación compartida, mantenimiento, baja e Historial |
+| Usuarios asignables | ✅ Sprint 7.9; alta, edición, catálogos y activación controlada |
 | Licencias | ⏳ Pendiente |
 | Proveedores | ⏳ Pendiente |
 | Credenciales | ⏳ Pendiente |
@@ -112,6 +113,7 @@ docs/04_Modulos
 
 - Dashboard
 - Activos TI
+- Usuarios
 
 ---
 
@@ -146,7 +148,7 @@ pnpm dev
 
 6. Abre [http://localhost:3000](http://localhost:3000).
 
-El primer usuario creado desde `/login` inicializa el rol de administrador. Los registros posteriores reciben el rol de consulta hasta que un administrador los autorice.
+El primer usuario creado desde `/login` inicializa el rol de superadministrador. Los registros posteriores reciben el rol de consulta hasta que un perfil autorizado los habilite.
 
 Para detener la plataforma local:
 
@@ -184,9 +186,9 @@ Cada nueva funcionalidad seguirá este proceso:
 
 # Roadmap
 
-- **Último Sprint cerrado:** 7.8 - Activos TI Funcional y Plataforma de Datos.
-- **Estado:** completado el 14 de julio de 2026.
-- **Resultado:** Supabase/PostgreSQL, autenticación y primer flujo vertical persistente de Activos TI validados localmente.
-- **Siguiente Sprint:** 7.9, pendiente de definición y autorización.
+- **Último Sprint cerrado:** 7.9 - Operaciones de Inventario y Usuarios.
+- **Estado:** completado el 17 de julio de 2026.
+- **Resultado:** alta simplificada, Usuarios asignables, catálogos operativos, rol Superadministrador, baja definitiva y activos compartidos en operación con trazabilidad.
+- **Siguiente Sprint:** pendiente de definición, numeración y autorización.
 
 Consulta el [roadmap oficial](../docs/00_Project/ROADMAP.md) para conocer el historial y los bloques posteriores.

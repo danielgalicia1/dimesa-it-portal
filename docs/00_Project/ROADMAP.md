@@ -19,19 +19,20 @@ Consolidar el registro cronológico de los Sprint realizados y mantener visible 
 | Sprint 7.6 | Completado | Design System empresarial y componentes del Expediente. |
 | Sprint 7.7 | Completado | Arquitectura base del Expediente y consolidación del framework genérico de entidades. |
 | Sprint 7.8 | Completado | Plataforma Supabase y flujo persistente de alta, consulta, edición, asignación, mantenimiento e Historial de Activos TI. |
+| Sprint 7.9 | Completado | Alta simplificada, Usuarios asignables, catálogos oficiales, superadministrador, baja controlada y activos compartidos en operación. |
 
 ## Cierre más reciente
 
-- **Sprint:** 7.8 - Activos TI Funcional y Plataforma de Datos.
-- **Fecha de cierre:** 14 de julio de 2026.
-- **Resultado:** plataforma Supabase reproducible, autenticación segura y primer flujo vertical persistente de Activos TI validados localmente.
-- **Siguiente decisión:** definir y autorizar el alcance funcional del Sprint 7.9.
+- **Sprint:** 7.9 - Operaciones de Inventario y Usuarios.
+- **Fecha de cierre:** 17 de julio de 2026.
+- **Resultado:** alta con Ubicación opcional, Usuarios administrables, catálogos operativos, rol Superadministrador, baja definitiva y estado `En operación` para activos sin usuario individual.
+- **Siguiente decisión:** definir y autorizar el alcance funcional y la numeración del siguiente Sprint.
 
 ## Próximo Sprint
 
 | Sprint | Estado | Alcance |
 |---|---|---|
-| Sprint 7.9 | Pendiente de autorización | Alcance funcional por definir. |
+| Por definir | Pendiente de autorización | Alcance funcional y numeración por definir. |
 
 ## Horizonte posterior
 

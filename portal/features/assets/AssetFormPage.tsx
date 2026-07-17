@@ -28,7 +28,7 @@ export function AssetFormPage({ asset, catalogs }: AssetFormPageProps) {
           title={asset ? `Editar ${asset.code}` : "Nuevo Activo TI"}
           description={asset
             ? "Actualiza la información general y el perfil técnico autorizado."
-            : "Registra un Activo TI para iniciar su ciclo de vida y trazabilidad."}
+            : "Registra la identidad del Activo TI. La ubicación inicial es opcional y el área se define al ponerlo en operación."}
         />
 
         <AssetForm asset={asset} catalogs={catalogs} />
@@ -36,4 +36,3 @@ export function AssetFormPage({ asset, catalogs }: AssetFormPageProps) {
     </AppLayout>
   )
 }
-

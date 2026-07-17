@@ -2,17 +2,17 @@
 
 ## Último Sprint cerrado
 
-- **Sprint:** 7.8 - Activos TI Funcional y Plataforma de Datos
+- **Sprint:** 7.9 - Operaciones de Inventario y Usuarios
 - **Estado:** Completado
-- **Fecha de inicio:** 13 de julio de 2026
-- **Fecha de cierre:** 14 de julio de 2026
+- **Fecha de inicio:** 14 de julio de 2026
+- **Fecha de cierre:** 17 de julio de 2026
 
 ## Seguimiento
 
-- **Último Sprint cerrado:** 7.8 - Activos TI Funcional y Plataforma de Datos.
-- **Alcance autorizado:** Supabase/PostgreSQL como plataforma central y Activos TI como primer flujo vertical persistente.
-- **Resultado:** migraciones, seed, autenticación y flujo persistente de Activos TI implementados y validados localmente.
-- **Sprint activo:** ninguno; Sprint 7.9 permanece pendiente de definición y autorización.
+- **Último Sprint cerrado:** 7.9 - Operaciones de Inventario y Usuarios.
+- **Alcance autorizado:** alta simplificada, Usuarios asignables, catálogos de Áreas y Ubicaciones, superadministrador, baja controlada y ubicación operativa de activos sin usuario individual.
+- **Resultado:** operaciones esenciales del inventario completadas con persistencia, catálogos oficiales, permisos, estado `En operación` y trazabilidad.
+- **Sprint activo:** ninguno; el siguiente Sprint permanece pendiente de definición y autorización.
 
 ## Decisiones arquitectónicas implementadas
 
@@ -34,6 +34,14 @@
 - Componentes heredados de `components/expedient` conservados como adaptadores compatibles.
 - Estructura oficial documentada en `ARCHITECTURE.md`.
 - Carpetas `layout`, `shared`, `schemas` y `database/seed` normalizadas y delimitadas.
+- Catálogo de Usuarios asignables implementado sobre `people`, separado de las cuentas de acceso almacenadas en `profiles`.
+- Ubicación del Activo TI opcional durante el registro y disponible en procesos posteriores.
+- Baja del activo modelada como estado terminal, sin eliminación física y con motivo persistente.
+- Rol `superadmin` incorporado a autenticación, Row Level Security y permisos operativos.
+- Nestor establecido como superadministrador inicial y único perfil activo del entorno local.
+- Catálogos oficiales de Áreas y Ubicaciones versionados mediante migración y seed.
+- Asignación personal y ubicación operativa separadas: `Asignado` identifica un responsable individual y `En operación` identifica activos compartidos o de infraestructura con Ubicación y Área obligatorias.
+- La Ubicación inicial es opcional durante el alta; el Área se registra mediante el proceso dedicado de Operación.
 
 ## Validación de cierre
 
@@ -41,3 +49,8 @@
 - Creación de cuenta inicial, inicio de sesión, cierre de sesión y protección de rutas verificados.
 - Alta, consulta, edición, asignación, devolución, mantenimiento e Historial de Activos TI verificados sobre persistencia local.
 - Calidad estática, tipos y compilación de producción aprobados.
+- Alta de activo con Ubicación inicial opcional y sin Área, CRUD funcional de Usuarios y desactivación/reactivación verificados.
+- Baja controlada, bloqueos operativos y registro del evento en Historial verificados.
+- Nestor preservado y promovido incrementalmente a `superadmin`; la cuenta temporal de pruebas fue retirada.
+- Las 11 Áreas y 5 Ubicaciones solicitadas fueron verificadas directamente en PostgreSQL.
+- Puesta en operación, reubicación, retiro de operación y retorno desde mantenimiento verificados con Historial y sin conservar datos de prueba.

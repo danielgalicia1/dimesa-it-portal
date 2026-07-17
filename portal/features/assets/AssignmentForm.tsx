@@ -64,7 +64,7 @@ export function AssignmentForm({ asset, assignment, catalogs }: AssignmentFormPr
         </label>
         <label className="block text-sm font-medium text-foreground">
           Ubicación de asignación
-          <select name="locationId" defaultValue={asset.locationId} className={inputClassName}>
+          <select name="locationId" defaultValue={asset.locationId ?? ""} className={inputClassName}>
             <option value="">Sin ubicación adicional</option>
             {catalogs.locations.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>

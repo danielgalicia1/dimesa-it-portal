@@ -21,19 +21,8 @@ export const assetFormSchema = z.object({
   brand: z.string().trim().min(1).max(100),
   model: z.string().trim().min(1).max(120),
   serialNumber: z.string().trim().max(120).optional().transform((value) => value || null),
-  status: z.enum([
-    "reception",
-    "registered",
-    "preparing",
-    "available",
-    "assigned",
-    "maintenance",
-    "reassignment",
-    "replacement",
-    "retired",
-  ]),
-  locationId: z.guid(),
-  areaId: optionalUuid,
+  locationId: optionalUuid.optional().transform((value) => value ?? null),
+  areaId: optionalUuid.optional().transform((value) => value ?? null),
   acquisitionProviderId: optionalUuid,
   acquiredOn: optionalDate,
   acquisitionCost: optionalMoney,
@@ -76,9 +65,38 @@ export const closeMaintenanceSchema = z.object({
   assetCode: z.string().trim().min(1),
   diagnosis: z.string().trim().min(5).max(3000),
   workPerformed: z.string().trim().min(5).max(3000),
-  resultStatus: z.enum(["available", "assigned", "retired"]),
+  resultStatus: z.enum(["available", "assigned", "in_operation"]),
   cost: optionalMoney,
   nextMaintenanceOn: optionalDate,
+})
+
+export const retireAssetSchema = z.object({
+  assetId: z.guid(),
+  assetCode: z.string().trim().min(1),
+  reason: z.enum([
+    "obsolescence",
+    "irreparable_damage",
+    "theft",
+    "sale",
+    "donation",
+    "other",
+  ]),
+  notes: z.string().trim().max(2000).optional().transform((value) => value || null),
+  confirmation: z.literal("on", { error: "Confirma que la baja del activo será definitiva." }),
+})
+
+export const operationPlacementSchema = z.object({
+  assetId: z.guid(),
+  assetCode: z.string().trim().min(1),
+  locationId: z.guid("Selecciona una ubicación operativa."),
+  areaId: z.guid("Selecciona el área responsable."),
+  notes: z.string().trim().max(2000).optional().transform((value) => value || null),
+})
+
+export const operationRemovalSchema = z.object({
+  assetId: z.guid(),
+  assetCode: z.string().trim().min(1),
+  reason: z.string().trim().min(5, "Registra el motivo del retiro de operación.").max(2000),
 })
 
 export type AssetFormInput = z.infer<typeof assetFormSchema>
@@ -86,3 +104,6 @@ export type AssignmentInput = z.infer<typeof assignmentSchema>
 export type CloseAssignmentInput = z.infer<typeof closeAssignmentSchema>
 export type MaintenanceInput = z.infer<typeof maintenanceSchema>
 export type CloseMaintenanceInput = z.infer<typeof closeMaintenanceSchema>
+export type RetireAssetInput = z.infer<typeof retireAssetSchema>
+export type OperationPlacementInput = z.infer<typeof operationPlacementSchema>
+export type OperationRemovalInput = z.infer<typeof operationRemovalSchema>

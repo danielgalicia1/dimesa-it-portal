@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-07-17 - Cierre de Sprint 7.9
+
+### Added
+
+- Módulo persistente de Usuarios asignables con listado, búsqueda, filtros, alta y edición.
+- Desactivación y reactivación de usuarios sin eliminar sus asignaciones históricas.
+- Acceso al catálogo de Usuarios desde la navegación principal.
+- Proceso dedicado para dar de baja un Activo TI con motivo, observaciones y confirmación explícita.
+- Datos de baja y evento `asset.retired` dentro del Historial inmutable del activo.
+- Migración `202607140002_sprint_7_9_asset_operations.sql` para ubicación opcional y baja trazable.
+- Catálogos oficiales de 11 Áreas y 5 Ubicaciones operativas.
+- Rol `superadmin` con acceso operativo completo y precedencia sobre Administrador.
+- Migraciones incrementales `202607140003_add_superadmin_role.sql` y `202607140004_sprint_7_9_catalogs_and_superadmin.sql`.
+- Estado `En operación` para activos compartidos, copiadoras, red e infraestructura que no tienen un usuario individual.
+- Sección Operación dentro del Expediente para colocar, reubicar y retirar activos mediante Ubicación, Área y observaciones.
+- Eventos `asset.operation_started`, `asset.operation_relocated` y `asset.operation_ended` dentro del Historial.
+- Migraciones incrementales `202607140005_add_in_operation_status.sql` y `202607140006_sprint_7_9_operational_placement.sql`.
+
+### Changed
+
+- `/assets/new` registra la identidad, adquisición, perfil técnico y una Ubicación inicial opcional.
+- El Área dejó de solicitarse durante el alta y se define al poner el activo en operación o mediante el proceso que corresponda.
+- Los activos nuevos inician automáticamente con estado `Registrado`.
+- El estado del activo dejó de modificarse desde el formulario general y se controla mediante procesos del ciclo de vida.
+- El cierre de mantenimiento ya no permite una baja sin motivo; la operación utiliza el proceso dedicado.
+- Un activo que entra a mantenimiento desde `En operación` puede regresar al mismo estado conservando su Ubicación y Área.
+
+### Security
+
+- La baja queda restringida a los roles Administrador y Responsable de TI.
+- La base de datos rechaza la baja cuando existe una asignación o mantenimiento activo.
+- La base de datos impide colocar un activo en operación mientras tenga una asignación personal o mantenimiento vigente.
+- Los usuarios asignables se desactivan lógicamente para conservar la integridad referencial e histórica.
+- Nestor quedó registrado como el superadministrador inicial y único perfil activo del entorno local.
+
+### Validated
+
+- Calidad estática y tipos aprobados tras la implementación funcional.
+- Migración, seed, compilación de producción y flujos completos validados localmente.
+- Migraciones de catálogos y superadministrador aplicadas incrementalmente, sin reiniciar ni borrar la cuenta de Nestor.
+- Ciclos `Registrado → En operación → Disponible`, reubicación operativa y `En operación → Mantenimiento → En operación` validados dentro de transacciones reversibles.
+
 ## 2026-07-14 - Cierre de Sprint 7.8
 
 ### Added

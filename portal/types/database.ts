@@ -812,9 +812,14 @@ export type Database = {
           currency: string
           id: string
           inventory_number: string
-          location_id: string
+          location_id: string | null
           model: string
           name: string
+          operation_notes: string | null
+          retired_at: string | null
+          retired_by: string | null
+          retirement_notes: string | null
+          retirement_reason: string | null
           serial_number: string | null
           status: Database["public"]["Enums"]["asset_status"]
           technical_profile: Json
@@ -834,9 +839,14 @@ export type Database = {
           currency?: string
           id?: string
           inventory_number: string
-          location_id: string
+          location_id?: string | null
           model: string
           name: string
+          operation_notes?: string | null
+          retired_at?: string | null
+          retired_by?: string | null
+          retirement_notes?: string | null
+          retirement_reason?: string | null
           serial_number?: string | null
           status?: Database["public"]["Enums"]["asset_status"]
           technical_profile?: Json
@@ -856,9 +866,14 @@ export type Database = {
           currency?: string
           id?: string
           inventory_number?: string
-          location_id?: string
+          location_id?: string | null
           model?: string
           name?: string
+          operation_notes?: string | null
+          retired_at?: string | null
+          retired_by?: string | null
+          retirement_notes?: string | null
+          retirement_reason?: string | null
           serial_number?: string | null
           status?: Database["public"]["Enums"]["asset_status"]
           technical_profile?: Json
@@ -899,6 +914,13 @@ export type Database = {
             columns: ["location_id"]
             isOneToOne: false
             referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assets_retired_by_fkey"
+            columns: ["retired_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
           {
@@ -1118,6 +1140,7 @@ export type Database = {
         | "preparing"
         | "available"
         | "assigned"
+        | "in_operation"
         | "maintenance"
         | "reassignment"
         | "replacement"
@@ -1125,7 +1148,7 @@ export type Database = {
       assignment_status: "active" | "returned" | "reassigned"
       maintenance_status: "open" | "in_progress" | "closed" | "cancelled"
       maintenance_type: "preventive" | "corrective"
-      portal_role: "administrator" | "it_manager" | "it_technician" | "viewer"
+      portal_role: "superadmin" | "administrator" | "it_manager" | "it_technician" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1262,6 +1285,7 @@ export const Constants = {
         "preparing",
         "available",
         "assigned",
+        "in_operation",
         "maintenance",
         "reassignment",
         "replacement",
@@ -1270,7 +1294,7 @@ export const Constants = {
       assignment_status: ["active", "returned", "reassigned"],
       maintenance_status: ["open", "in_progress", "closed", "cancelled"],
       maintenance_type: ["preventive", "corrective"],
-      portal_role: ["administrator", "it_manager", "it_technician", "viewer"],
+      portal_role: ["superadmin", "administrator", "it_manager", "it_technician", "viewer"],
     },
   },
 } as const

@@ -7,6 +7,9 @@ import type {
   CloseAssignmentInput,
   CloseMaintenanceInput,
   MaintenanceInput,
+  OperationPlacementInput,
+  OperationRemovalInput,
+  RetireAssetInput,
 } from "@/schemas/asset"
 import type {
   Asset,
@@ -92,7 +95,7 @@ async function hydrateAssets(rows: readonly AssetRow[]): Promise<Asset[]> {
       serialNumber: row.serial_number,
       status: row.status,
       locationId: row.location_id,
-      location: locations.get(row.location_id) ?? "Sin ubicación",
+      location: row.location_id ? locations.get(row.location_id) ?? "Sin ubicación" : "Sin ubicación",
       areaId: row.area_id,
       area: row.area_id ? areas.get(row.area_id) ?? null : null,
       providerId: row.acquisition_provider_id,
@@ -101,6 +104,11 @@ async function hydrateAssets(rows: readonly AssetRow[]): Promise<Asset[]> {
         : null,
       acquiredOn: row.acquired_on,
       acquisitionCost: row.acquisition_cost,
+      operationNotes: row.operation_notes,
+      retirementReason: row.retirement_reason,
+      retirementNotes: row.retirement_notes,
+      retiredAt: row.retired_at,
+      retiredBy: row.retired_by,
       technicalProfile: row.technical_profile,
       responsibleId: assignment?.person_id ?? null,
       responsible: assignment ? people.get(assignment.person_id) ?? "Sin asignar" : "Sin asignar",
@@ -186,6 +194,7 @@ export async function getAssetExpedient(code: string): Promise<AssetExpedientDat
     id: maintenanceRow.id,
     type: maintenanceRow.type,
     status: maintenanceRow.status,
+    previousStatus: maintenanceRow.previous_asset_status,
     requestedAt: maintenanceRow.requested_at,
     startedAt: maintenanceRow.started_at,
     expectedReturnOn: maintenanceRow.expected_return_on,
@@ -232,7 +241,7 @@ export async function createAsset(input: AssetFormInput, actorId: string) {
     brand: input.brand,
     model: input.model,
     serial_number: input.serialNumber,
-    status: input.status,
+    status: "registered",
     location_id: input.locationId,
     area_id: input.areaId,
     acquisition_provider_id: input.acquisitionProviderId,
@@ -258,7 +267,6 @@ export async function updateAsset(input: AssetFormInput, actorId: string) {
     brand: input.brand,
     model: input.model,
     serial_number: input.serialNumber,
-    status: input.status,
     location_id: input.locationId,
     area_id: input.areaId,
     acquisition_provider_id: input.acquisitionProviderId,
@@ -320,5 +328,52 @@ export async function closeMaintenance(input: CloseMaintenanceInput) {
     cost: input.cost,
     next_maintenance_on: input.nextMaintenanceOn,
   }).eq("id", input.maintenanceId)
+  assertResult(error)
+}
+
+export async function retireAsset(input: RetireAssetInput, actorId: string) {
+  const supabase = await createClient()
+  const retiredAt = new Date().toISOString()
+  const { error } = await supabase.from("assets").update({
+    status: "retired",
+    retirement_reason: input.reason,
+    retirement_notes: input.notes,
+    retired_at: retiredAt,
+    retired_by: actorId,
+    archived_at: retiredAt,
+    updated_by: actorId,
+  }).eq("id", input.assetId)
+
+  assertResult(error)
+}
+
+export async function placeAssetInOperation(input: OperationPlacementInput, actorId: string) {
+  const supabase = await createClient()
+  const { error } = await supabase.from("assets").update({
+    status: "in_operation",
+    location_id: input.locationId,
+    area_id: input.areaId,
+    operation_notes: input.notes,
+    updated_by: actorId,
+  }).eq("id", input.assetId)
+
+  assertResult(error)
+}
+
+export async function removeAssetFromOperation(input: OperationRemovalInput, actorId: string) {
+  const supabase = await createClient()
+  const { error } = await supabase
+    .from("assets")
+    .update({
+      status: "available",
+      area_id: null,
+      operation_notes: input.reason,
+      updated_by: actorId,
+    })
+    .eq("id", input.assetId)
+    .eq("status", "in_operation")
+    .select("id")
+    .single()
+
   assertResult(error)
 }

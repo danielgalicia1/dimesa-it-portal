@@ -1,11 +1,13 @@
 export const expedientSections = [
   { id: "informacion-general", label: "Información General", enabled: true },
+  { id: "operacion", label: "Operación", enabled: true },
   { id: "usuario-asignado", label: "Usuario Asignado", enabled: true },
   { id: "hardware", label: "Hardware", enabled: true },
   { id: "software", label: "Software", enabled: false },
   { id: "licencias", label: "Licencias", enabled: false },
   { id: "garantias", label: "Garantías", enabled: false },
   { id: "mantenimiento", label: "Mantenimiento", enabled: true },
+  { id: "baja-activo", label: "Baja", enabled: true },
   { id: "historial", label: "Historial", enabled: true },
   { id: "documentos", label: "Documentos", enabled: false },
   { id: "evidencias", label: "Evidencias", enabled: false },

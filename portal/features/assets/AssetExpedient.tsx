@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowLeft, Pencil } from "lucide-react"
+import { ArrowLeft, MapPin, Pencil, Trash2 } from "lucide-react"
 import Link from "next/link"
 
 import { PropertyGrid } from "@/components/expedient/PropertyGrid"
@@ -20,6 +20,8 @@ import { AssignmentForm } from "./AssignmentForm"
 import { assetStatusLabels, assetStatusTones } from "./asset-status"
 import { expedientSections } from "./expedient-sections"
 import { MaintenanceForm } from "./MaintenanceForm"
+import { OperationForm } from "./OperationForm"
+import { RetireAssetForm, retirementReasonLabels } from "./RetireAssetForm"
 
 interface AssetExpedientProps {
   data: AssetExpedientData
@@ -80,11 +82,25 @@ export function AssetExpedient({ data, catalogs }: AssetExpedientProps) {
               typeLabel="Tipo de activo"
               actions={
                 <div className="flex flex-wrap gap-2">
-                  <Button asChild variant="outline" size="lg">
-                    <Link href={`/assets/${encodeURIComponent(asset.code)}/edit`}>
-                      <Pencil aria-hidden="true" /> Editar
-                    </Link>
-                  </Button>
+                  {asset.status !== "retired" ? (
+                    <>
+                      <Button asChild variant="outline" size="lg">
+                        <Link href={`/assets/${encodeURIComponent(asset.code)}/edit`}>
+                          <Pencil aria-hidden="true" /> Editar
+                        </Link>
+                      </Button>
+                      <Button asChild variant="destructive" size="lg">
+                        <a href="#baja-activo"><Trash2 aria-hidden="true" /> Dar de baja</a>
+                      </Button>
+                    </>
+                  ) : null}
+                  {["registered", "preparing", "available", "in_operation"].includes(asset.status) ? (
+                    <Button asChild variant="outline" size="lg">
+                      <a href="#operacion">
+                        <MapPin aria-hidden="true" /> {asset.status === "in_operation" ? "Ubicación operativa" : "Poner en operación"}
+                      </a>
+                    </Button>
+                  ) : null}
                   <Button asChild variant="outline" size="lg">
                     <Link href="/assets"><ArrowLeft aria-hidden="true" /> Volver</Link>
                   </Button>
@@ -113,6 +129,15 @@ export function AssetExpedient({ data, catalogs }: AssetExpedientProps) {
                 <PropertyItem label="Proveedor" value={asset.provider ?? "Sin proveedor"} />
                 <PropertyItem label="Fecha de adquisición" value={asset.acquiredOn ?? "No registrada"} />
               </PropertyGrid>
+            </EntitySection>
+
+            <EntitySection id="operacion" headingId="operacion-titulo" title="Operación" description="Ubicación y área de activos compartidos o de infraestructura sin usuario individual.">
+              <OperationForm
+                asset={asset}
+                catalogs={catalogs}
+                hasActiveAssignment={Boolean(currentAssignment)}
+                hasActiveMaintenance={Boolean(activeMaintenance)}
+              />
             </EntitySection>
 
             <EntitySection id="usuario-asignado" headingId="usuario-asignado-titulo" title="Usuario Asignado" description="Asignación vigente y proceso de devolución o reasignación.">
@@ -144,6 +169,23 @@ export function AssetExpedient({ data, catalogs }: AssetExpedientProps) {
                 </PropertyGrid>
               ) : null}
               <MaintenanceForm asset={asset} maintenance={activeMaintenance} catalogs={catalogs} />
+            </EntitySection>
+
+            <EntitySection id="baja-activo" headingId="baja-activo-titulo" title="Baja del Activo" description="Retiro definitivo del inventario operativo con trazabilidad obligatoria.">
+              {asset.status === "retired" ? (
+                <PropertyGrid>
+                  <PropertyItem label="Estado" value={<StatusBadge tone="neutral">Baja</StatusBadge>} />
+                  <PropertyItem label="Motivo" value={asset.retirementReason ? retirementReasonLabels[asset.retirementReason] ?? asset.retirementReason : "No registrado"} />
+                  <PropertyItem label="Fecha de baja" value={formatDate(asset.retiredAt)} />
+                  <PropertyItem label="Observaciones" value={asset.retirementNotes ?? "Sin observaciones"} />
+                </PropertyGrid>
+              ) : (
+                <RetireAssetForm
+                  asset={asset}
+                  hasActiveAssignment={Boolean(currentAssignment)}
+                  hasActiveMaintenance={Boolean(activeMaintenance)}
+                />
+              )}
             </EntitySection>
 
             <EntitySection id="historial" headingId="historial-titulo" title="Historial" description="Registro automático e inmutable de acciones relevantes.">

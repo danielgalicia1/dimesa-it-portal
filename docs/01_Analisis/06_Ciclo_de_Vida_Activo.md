@@ -18,7 +18,7 @@ Preparación
 ↓
 Disponible
 ↓
-Asignado
+Asignado o En operación
 ↓
 (Dependiendo del caso)
     ├── Mantenimiento
@@ -103,12 +103,34 @@ El activo está listo para asignarse.
 ### Acciones permitidas
 
 - Asignar.
+- Poner en operación sin usuario individual.
 - Enviar a mantenimiento.
 - Dar de baja.
 
 ---
 
-## 5. Asignado
+## 5. En operación
+
+### Descripción
+
+El activo presta servicio de forma compartida o como parte de la infraestructura y no tiene un usuario individual asignado. Aplica, por ejemplo, a copiadoras, equipos de red y dispositivos instalados en un área.
+
+### Información obligatoria
+
+- Ubicación.
+- Área responsable.
+- Responsable TI que registra el movimiento.
+
+### Acciones permitidas
+
+- Actualizar Ubicación o Área.
+- Enviar a mantenimiento.
+- Retirar de operación y dejar Disponible.
+- Dar de baja.
+
+---
+
+## 6. Asignado
 
 ### Descripción
 
@@ -130,7 +152,7 @@ El activo tiene un responsable.
 
 ---
 
-## 6. En mantenimiento
+## 7. En mantenimiento
 
 ### Descripción
 
@@ -150,10 +172,11 @@ Al regresar podrá quedar:
 
 - Disponible.
 - Asignado.
+- En operación, cuando ese era su estado antes del mantenimiento.
 
 ---
 
-## 7. Reasignación
+## 8. Reasignación
 
 ### Descripción
 
@@ -169,7 +192,7 @@ El activo fue recuperado para entregarse a otro colaborador.
 
 ---
 
-## 8. Cambio
+## 9. Cambio
 
 ### Descripción
 
@@ -179,7 +202,7 @@ Este proceso normalmente ocurre cuando el usuario recibe un equipo diferente.
 
 ---
 
-## 9. Baja
+## 10. Baja
 
 ### Descripción
 
@@ -200,6 +223,7 @@ Una vez en estado Baja, el activo no podrá volver a asignarse.
 # Reglas generales
 
 - Todo cambio de estado genera un evento en el historial.
+- `Asignado` requiere un usuario individual; `En operación` requiere Ubicación y Área y no admite una asignación personal vigente.
 - Ningún activo puede omitir etapas obligatorias.
 - Todo movimiento registra:
   - Fecha.

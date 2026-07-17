@@ -21,6 +21,9 @@ export function MaintenanceForm({ asset, maintenance, catalogs }: MaintenanceFor
   const [state, action, pending] = useActionState(maintenanceAction, initialAssetActionState)
 
   if (maintenance) {
+    const returnsToOperation = maintenance.previousStatus === "in_operation"
+    const hasActiveAssignment = Boolean(asset.responsibleId)
+
     return (
       <Card title="Cerrar mantenimiento" description={maintenance.reason}>
         <form action={action} className="space-y-4">
@@ -38,10 +41,14 @@ export function MaintenanceForm({ asset, maintenance, catalogs }: MaintenanceFor
           <div className="grid gap-4 md:grid-cols-2">
             <label className="text-sm font-medium text-foreground">
               Estado resultante
-              <select name="resultStatus" defaultValue={asset.responsibleId ? "assigned" : "available"} className={inputClassName}>
-                <option value="available">Disponible</option>
-                <option value="assigned">Asignado</option>
-                <option value="retired">Baja</option>
+              <select
+                name="resultStatus"
+                defaultValue={returnsToOperation ? "in_operation" : hasActiveAssignment ? "assigned" : "available"}
+                className={inputClassName}
+              >
+                {!hasActiveAssignment ? <option value="available">Disponible</option> : null}
+                {hasActiveAssignment ? <option value="assigned">Asignado</option> : null}
+                {returnsToOperation ? <option value="in_operation">En operación</option> : null}
               </select>
             </label>
             <label className="text-sm font-medium text-foreground">
@@ -60,7 +67,7 @@ export function MaintenanceForm({ asset, maintenance, catalogs }: MaintenanceFor
     )
   }
 
-  if (!["available", "assigned", "preparing"].includes(asset.status)) {
+  if (!["available", "assigned", "preparing", "in_operation"].includes(asset.status)) {
     return <p className="text-sm text-muted-foreground">El estado actual no permite abrir un mantenimiento.</p>
   }
 

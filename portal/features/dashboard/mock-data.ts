@@ -107,7 +107,7 @@ export const statistics: StatisticItem[] = [
 export const recentActivity = [
   {
     title: "Equipo DIM-LAP-084 registrado",
-    detail: "Dell Latitude 5450 asignada a Finanzas.",
+    detail: "Dell Latitude 5450 asignada a Sistemas.",
     time: "Hoy, 09:42",
   },
   {

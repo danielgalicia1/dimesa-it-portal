@@ -22,11 +22,12 @@ Todo equipo seguirá el siguiente proceso:
 1. Recepción
 2. Registro
 3. Preparación
-4. Asignación
-5. Uso
-6. Mantenimiento
-7. Reasignación
-8. Baja
+4. Disponible
+5. Asignación personal o puesta en operación
+6. Uso
+7. Mantenimiento
+8. Reasignación
+9. Baja
 
 ---
 
@@ -36,6 +37,7 @@ Todo equipo seguirá el siguiente proceso:
 |---------|-------------|
 | Disponible | Equipo listo para asignarse. |
 | Asignado | Equipo actualmente utilizado por un colaborador. |
+| En operación | Activo compartido o de infraestructura activo en una Ubicación y Área, sin usuario individual. |
 | En reparación | Equipo enviado a mantenimiento interno o externo. |
 | En reasignación | Equipo recuperado y en preparación para un nuevo usuario. |
 | En cambio | Equipo que será reemplazado por otro. |
@@ -66,6 +68,12 @@ Todo equipo seguirá el siguiente proceso:
 - Fecha de asignación
 - Responsable TI
 
+## Operación sin usuario individual
+
+- Ubicación
+- Área responsable
+- Observaciones operativas
+
 ---
 
 # Acciones disponibles
@@ -73,6 +81,9 @@ Todo equipo seguirá el siguiente proceso:
 - Registrar equipo
 - Editar información
 - Asignar equipo
+- Poner en operación un activo compartido o de infraestructura
+- Actualizar su Ubicación o Área operativa
+- Retirar un activo de operación
 - Reasignar equipo
 - Enviar a mantenimiento
 - Registrar regreso de mantenimiento
@@ -92,6 +103,9 @@ Ejemplos:
 - AnyDesk instalado
 - RDP configurado
 - Equipo asignado
+- Equipo puesto en operación
+- Ubicación operativa actualizada
+- Equipo retirado de operación
 - Equipo enviado a mantenimiento
 - Cambio de disco duro
 - Equipo reasignado

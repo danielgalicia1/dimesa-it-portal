@@ -5,11 +5,10 @@ import { useActionState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/Card"
-import type { Asset, AssetCatalogs, AssetStatus } from "@/types/asset"
+import type { Asset, AssetCatalogs } from "@/types/asset"
 
 import { initialAssetActionState } from "./action-state"
 import { saveAssetAction } from "./actions"
-import { assetStatusLabels } from "./asset-status"
 
 interface AssetFormProps {
   asset?: Asset
@@ -17,9 +16,6 @@ interface AssetFormProps {
 }
 
 const inputClassName = "mt-2 h-10 w-full rounded-lg border border-white/10 bg-[#0d1117] px-3 text-sm text-foreground outline-none focus:border-blue-400/50 focus:ring-2 focus:ring-blue-400/20"
-
-const allStatuses = Object.keys(assetStatusLabels) as AssetStatus[]
-const creationStatuses: AssetStatus[] = ["reception", "registered", "preparing", "available"]
 
 function technicalValue(asset: Asset | undefined, key: string) {
   const profile = asset?.technicalProfile
@@ -30,7 +26,6 @@ function technicalValue(asset: Asset | undefined, key: string) {
 
 export function AssetForm({ asset, catalogs }: AssetFormProps) {
   const [state, action, pending] = useActionState(saveAssetAction, initialAssetActionState)
-  const statuses = asset ? allStatuses : creationStatuses
 
   return (
     <form action={action} className="space-y-6">
@@ -54,12 +49,6 @@ export function AssetForm({ asset, catalogs }: AssetFormProps) {
             </select>
           </label>
           <label className="text-sm font-medium text-foreground">
-            Estado
-            <select required name="status" defaultValue={asset?.status ?? "registered"} className={inputClassName}>
-              {statuses.map((status) => <option key={status} value={status}>{assetStatusLabels[status]}</option>)}
-            </select>
-          </label>
-          <label className="text-sm font-medium text-foreground">
             Marca
             <input required name="brand" defaultValue={asset?.brand} className={inputClassName} />
           </label>
@@ -71,20 +60,26 @@ export function AssetForm({ asset, catalogs }: AssetFormProps) {
             Número de serie
             <input name="serialNumber" defaultValue={asset?.serialNumber ?? ""} className={inputClassName} />
           </label>
-          <label className="text-sm font-medium text-foreground">
-            Ubicación
-            <select required name="locationId" defaultValue={asset?.locationId ?? ""} className={inputClassName}>
-              <option value="" disabled>Selecciona una ubicación</option>
-              {catalogs.locations.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
-          </label>
-          <label className="text-sm font-medium text-foreground">
-            Área
-            <select name="areaId" defaultValue={asset?.areaId ?? ""} className={inputClassName}>
-              <option value="">Sin área</option>
-              {catalogs.areas.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-            </select>
-          </label>
+          {asset?.status === "in_operation" ? (
+            <>
+              <input type="hidden" name="locationId" value={asset.locationId ?? ""} />
+              <input type="hidden" name="areaId" value={asset.areaId ?? ""} />
+              <p className="rounded-lg border border-blue-400/20 bg-blue-400/10 p-3 text-sm text-blue-100 md:col-span-2">
+                La ubicación y el área se administran desde la sección Operación del expediente.
+              </p>
+            </>
+          ) : (
+            <>
+              <label className="text-sm font-medium text-foreground">
+                {asset ? "Ubicación" : "Ubicación inicial (opcional)"}
+                <select name="locationId" defaultValue={asset?.locationId ?? ""} className={inputClassName}>
+                  <option value="">Sin ubicación</option>
+                  {catalogs.locations.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+                </select>
+              </label>
+              {asset ? <input type="hidden" name="areaId" value={asset.areaId ?? ""} /> : null}
+            </>
+          )}
           <label className="text-sm font-medium text-foreground">
             Proveedor de adquisición
             <select name="acquisitionProviderId" defaultValue={asset?.providerId ?? ""} className={inputClassName}>
