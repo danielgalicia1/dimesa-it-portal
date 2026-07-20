@@ -1087,6 +1087,100 @@ export type Database = {
         }
         Relationships: []
       }
+      provider_contacts: {
+        Row: {
+          active: boolean
+          created_at: string
+          email: string | null
+          id: string
+          is_primary: boolean
+          name: string
+          phone: string | null
+          provider_id: string
+          role: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          is_primary?: boolean
+          name: string
+          phone?: string | null
+          provider_id: string
+          role?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          email?: string | null
+          id?: string
+          is_primary?: boolean
+          name?: string
+          phone?: string | null
+          provider_id?: string
+          role?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "provider_contacts_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      provider_offerings: {
+        Row: {
+          active: boolean
+          brand_platform: string | null
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          offering_type: string
+          provider_id: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          brand_platform?: string | null
+          category: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          offering_type: string
+          provider_id: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          brand_platform?: string | null
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          offering_type?: string
+          provider_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "provider_offerings_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       providers: {
         Row: {
           active: boolean
@@ -1094,9 +1188,13 @@ export type Database = {
           created_at: string
           email: string | null
           id: string
+          legal_name: string | null
           name: string
+          notes: string | null
           phone: string | null
+          tax_id: string | null
           updated_at: string
+          website: string | null
         }
         Insert: {
           active?: boolean
@@ -1104,9 +1202,13 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          legal_name?: string | null
           name: string
+          notes?: string | null
           phone?: string | null
+          tax_id?: string | null
           updated_at?: string
+          website?: string | null
         }
         Update: {
           active?: boolean
@@ -1114,9 +1216,13 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          legal_name?: string | null
           name?: string
+          notes?: string | null
           phone?: string | null
+          tax_id?: string | null
           updated_at?: string
+          website?: string | null
         }
         Relationships: []
       }

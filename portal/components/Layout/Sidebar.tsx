@@ -1,6 +1,6 @@
 "use client"
 
-import { LayoutDashboard, Laptop, LogOut, UsersRound } from "lucide-react"
+import { Building2, LayoutDashboard, Laptop, LogOut, UsersRound } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -11,6 +11,7 @@ const navigationItems = [
   { label: "Panel de control", href: "/", icon: LayoutDashboard },
   { label: "Activos TI", href: "/assets", icon: Laptop },
   { label: "Usuarios", href: "/users", icon: UsersRound },
+  { label: "Proveedores", href: "/providers", icon: Building2 },
 ]
 
 export function Sidebar() {

@@ -20,19 +20,23 @@ Consolidar el registro cronológico de los Sprint realizados y mantener visible 
 | Sprint 7.7 | Completado | Arquitectura base del Expediente y consolidación del framework genérico de entidades. |
 | Sprint 7.8 | Completado | Plataforma Supabase y flujo persistente de alta, consulta, edición, asignación, mantenimiento e Historial de Activos TI. |
 | Sprint 7.9 | Completado | Alta simplificada, Usuarios asignables, catálogos oficiales, superadministrador, baja controlada y activos compartidos en operación. |
+| Sprint 8 | Completado | Dashboard operativo con indicadores, alertas y actividad reciente obtenidos de Supabase. |
+| Sprint 8.1 | Completado | Depuración incremental de Usuarios, Activos y operaciones demostrativas para establecer una línea base limpia. |
+| Sprint 8.2 | Completado | Auditoría de datos mock restantes e identificación del catálogo demostrativo de Proveedores. |
+| Sprint 8.3 | Completado | Gestión persistente de Proveedores, contactos, productos y servicios, Expediente e integraciones operativas. |
 
 ## Cierre más reciente
 
-- **Sprint:** 7.9 - Operaciones de Inventario y Usuarios.
-- **Fecha de cierre:** 17 de julio de 2026.
-- **Resultado:** alta con Ubicación opcional, Usuarios administrables, catálogos operativos, rol Superadministrador, baja definitiva y estado `En operación` para activos sin usuario individual.
-- **Siguiente decisión:** definir y autorizar el alcance funcional y la numeración del siguiente Sprint.
+- **Sprint:** 8.3 - Gestión de Proveedores.
+- **Fecha de cierre:** 20 de julio de 2026.
+- **Resultado:** módulo persistente de Proveedores completado; el catálogo demostrativo fue retirado y el entorno permanece listo para capturar BARCO, ZIMAGO y futuros Proveedores desde la interfaz.
+- **Siguiente decisión:** retomar el alcance previamente acordado de Sprint 9.
 
 ## Próximo Sprint
 
 | Sprint | Estado | Alcance |
 |---|---|---|
-| Por definir | Pendiente de autorización | Alcance funcional y numeración por definir. |
+| Sprint 9 | Pendiente de inicio | Retomar el alcance funcional previamente acordado después del cierre de Proveedores. |
 
 ## Horizonte posterior
 

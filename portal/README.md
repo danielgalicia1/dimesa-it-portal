@@ -30,11 +30,11 @@ El sistema permitirá administrar:
 
 | Módulo | Estado |
 |----------|---------|
-| Dashboard | ✅ Implementado |
+| Dashboard | ✅ Sprint 8; indicadores, alertas y actividad real desde Supabase |
 | Activos TI | ✅ Sprint 7.9; alta, asignación, operación compartida, mantenimiento, baja e Historial |
 | Usuarios asignables | ✅ Sprint 7.9; alta, edición, catálogos y activación controlada |
 | Licencias | ⏳ Pendiente |
-| Proveedores | ⏳ Pendiente |
+| Proveedores | ✅ Sprint 8.3; catálogo, contactos, ofertas, Expediente y relaciones operativas |
 | Credenciales | ⏳ Pendiente |
 | Mantenimientos | ⏳ Pendiente |
 | Bitácora | ⏳ Pendiente |
@@ -186,9 +186,9 @@ Cada nueva funcionalidad seguirá este proceso:
 
 # Roadmap
 
-- **Último Sprint cerrado:** 7.9 - Operaciones de Inventario y Usuarios.
-- **Estado:** completado el 17 de julio de 2026.
-- **Resultado:** alta simplificada, Usuarios asignables, catálogos operativos, rol Superadministrador, baja definitiva y activos compartidos en operación con trazabilidad.
-- **Siguiente Sprint:** pendiente de definición, numeración y autorización.
+- **Último Sprint cerrado:** 8.3 - Gestión de Proveedores.
+- **Estado:** completado el 20 de julio de 2026.
+- **Resultado:** módulo persistente de Proveedores completado y catálogo demostrativo retirado incrementalmente.
+- **Siguiente Sprint:** Sprint 9 pendiente de inicio.
 
 Consulta el [roadmap oficial](../docs/00_Project/ROADMAP.md) para conocer el historial y los bloques posteriores.

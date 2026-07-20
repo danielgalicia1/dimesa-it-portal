@@ -42,6 +42,8 @@ Props principales:
 | `title` | `ReactNode` | No | Encabezado de la tarjeta. |
 | `description` | `ReactNode` | No | Descripción bajo el encabezado. |
 | `footer` | `ReactNode` | No | Pie separado visualmente. |
+| `collapsible` | `boolean` | No | Permite minimizar la tarjeta. Se activa por defecto cuando existe encabezado. |
+| `defaultOpen` | `boolean` | No | Define si la tarjeta inicia expandida. Su valor predeterminado es `true`. |
 | `className` | `string` | No | Extensión de estilos. |
 
 Caso de uso: resúmenes, alertas, tablas, acciones y bloques informativos.
@@ -51,6 +53,8 @@ Caso de uso: resúmenes, alertas, tablas, acciones y bloques informativos.
   Contenido
 </Card>
 ```
+
+Las tarjetas con encabezado muestran un control `Minimizar` / `Expandir` y permanecen abiertas por defecto. Las tarjetas sin título ni descripción conservan su comportamiento estático.
 
 ### PageHeader
 
@@ -187,6 +191,8 @@ Props principales: `title`, `description`, `action` y `className`. El componente
 Contenedor estándar para cada sección funcional del Expediente del Activo.
 
 Props principales: `title`, `headingId`, `description`, `badge`, `actions`, `children` y las props compatibles con `Card`.
+
+Cada sección puede minimizarse de forma independiente, inicia abierta y conserva intacto su contenido. `collapsible={false}` permite fijar una sección cuando un flujo específico lo requiera.
 
 ```tsx
 <ExpedientSection title="Información general" headingId="informacion-general">

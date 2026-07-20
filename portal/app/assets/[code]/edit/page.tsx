@@ -12,12 +12,8 @@ export const dynamic = "force-dynamic"
 export default async function EditAssetPage({ params }: EditAssetPageProps) {
   const { code } = await params
   const decodedCode = decodeURIComponent(code)
-  const [asset, catalogs] = await Promise.all([
-    getAssetByCode(decodedCode),
-    getAssetCatalogs(),
-  ])
-
+  const asset = await getAssetByCode(decodedCode)
   if (!asset) notFound()
+  const catalogs = await getAssetCatalogs(asset.providerId)
   return <AssetFormPage asset={asset} catalogs={catalogs} />
 }
-

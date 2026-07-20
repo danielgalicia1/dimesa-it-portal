@@ -40,13 +40,19 @@ function toCatalog(rows: readonly { id: string; name: string }[]): AssetCatalogI
   return rows.map(({ id, name }) => ({ id, name }))
 }
 
-async function getReferenceData() {
+async function getReferenceData(providerId?: string | null, includeInactiveProviders = false) {
   const supabase = await createClient()
+  let providersQuery = supabase.from("providers").select("*").order("name")
+  if (!includeInactiveProviders) {
+    providersQuery = providerId
+      ? providersQuery.or(`active.eq.true,id.eq.${providerId}`)
+      : providersQuery.eq("active", true)
+  }
   const [typesResult, locationsResult, areasResult, providersResult, peopleResult] = await Promise.all([
     supabase.from("asset_types").select("*").eq("active", true).order("name"),
     supabase.from("locations").select("*").eq("active", true).order("name"),
     supabase.from("areas").select("*").eq("active", true).order("name"),
-    supabase.from("providers").select("*").eq("active", true).order("name"),
+    providersQuery,
     supabase.from("people").select("*").eq("active", true).order("full_name"),
   ])
 
@@ -65,7 +71,7 @@ async function getReferenceData() {
 
 async function hydrateAssets(rows: readonly AssetRow[]): Promise<Asset[]> {
   const supabase = await createClient()
-  const references = await getReferenceData()
+  const references = await getReferenceData(null, true)
   const assignmentsResult = await supabase
     .from("asset_assignments")
     .select("*")
@@ -128,8 +134,8 @@ export async function getAssets(): Promise<readonly Asset[]> {
   return hydrateAssets((data ?? []) as AssetRow[])
 }
 
-export async function getAssetCatalogs(): Promise<AssetCatalogs> {
-  const { types, locations, areas, providers, people } = await getReferenceData()
+export async function getAssetCatalogs(providerId?: string | null): Promise<AssetCatalogs> {
+  const { types, locations, areas, providers, people } = await getReferenceData(providerId)
   return {
     assetTypes: toCatalog(types),
     locations: toCatalog(locations),

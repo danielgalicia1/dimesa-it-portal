@@ -1,5 +1,102 @@
 # Changelog
 
+## 2026-07-20 - Refinamiento transversal de paneles
+
+### Changed
+
+- Las tarjetas con encabezado de cualquier módulo ahora se pueden minimizar y expandir individualmente.
+- Las secciones del Expediente comparten el mismo comportamiento y permanecen abiertas por defecto.
+- El control utiliza semántica nativa, foco visible y etiquetas dinámicas `Minimizar` / `Expandir`.
+
+### Validated
+
+- Comportamiento verificado en Dashboard, Activos TI, Usuarios y Proveedores sin modificar datos operativos.
+- ESLint, TypeScript y compilación de producción sin errores.
+
+## 2026-07-20 - Cierre de Sprint 8.3
+
+### Added
+
+- Módulo persistente de Proveedores con listado, búsqueda, filtros, alta, edición, desactivación y reactivación.
+- Expediente del Proveedor con información general, contactos, productos y servicios, y relaciones operativas.
+- Contactos múltiples con identificación de contacto principal.
+- Catálogo de ofertas por tipo: Producto, Licencia/Suscripción o Servicio.
+- Categorías para equipo de cómputo, accesorios, consumibles, software, ciberseguridad, nube, soporte y otros.
+- Rutas `/providers`, `/providers/new`, `/providers/[id]` y `/providers/[id]/edit`.
+- Acceso a Proveedores desde la navegación principal.
+- Migración incremental `202607200002_sprint_8_3_providers.sql`.
+
+### Changed
+
+- Activos y Mantenimientos consumen únicamente Proveedores activos para nuevas operaciones.
+- Los expedientes conservan la identificación de Proveedores inactivos relacionados históricamente.
+- El seed dejó de crear Dell Technologies, HP México y Samsung México.
+
+### Removed
+
+- Tres Proveedores demostrativos sin relaciones operativas.
+
+### Validated
+
+- Alta, Expediente, contacto principal, oferta de Licencia/Suscripción, búsqueda, filtros, desactivación y reactivación.
+- Integración del catálogo activo con el formulario de Activos.
+- Preservación de los dos Activos reales y de Nestor como `superadmin`.
+- Catálogo final limpio después de retirar los registros temporales de prueba.
+- Supabase db lint, ESLint, TypeScript y compilación de producción sin errores.
+
+## 2026-07-20 - Cierre de Sprint 8.1
+
+### Removed
+
+- Cinco Activos TI de demostración identificados mediante UUID deterministas.
+- Tres Usuarios asignables de demostración.
+- Dos asignaciones, un mantenimiento y eventos de Historial asociados exclusivamente a los Activos demostrativos.
+- Bloques de personas, Activos, asignaciones y mantenimiento de `supabase/seed.sql`.
+
+### Changed
+
+- El seed queda limitado a catálogos y datos de referencia.
+- El Dashboard identifica el estado del proyecto como Sprint 8.1 completado.
+- Se agregó la migración incremental `202607200001_sprint_8_1_remove_demo_data.sql` para reproducir la limpieza sin reiniciar la base de datos.
+
+### Preserved
+
+- Copiadora `DM-IMP-100`.
+- Cuenta y perfil `Nestor` con rol `superadmin`.
+- Once Áreas, cinco Ubicaciones, tipos de Activo y proveedores de referencia.
+- Protección inmutable del Historial de Activos.
+
+### Validated
+
+- Supabase confirmó cero Activos y Usuarios con UUID de demostración.
+- El portal mostró cero Usuarios asignables y únicamente la copiadora registrada.
+- El Dashboard recalculó correctamente sus indicadores y actividad reciente.
+- `pnpm.cmd exec supabase db lint --local`, `pnpm.cmd run lint` y `pnpm.cmd run typecheck` finalizaron correctamente.
+
+## 2026-07-20 - Cierre de Sprint 8
+
+### Added
+
+- Servicio `dashboard.service.ts` con consultas paralelas y de solo lectura a Supabase.
+- Contrato tipado para métricas, alertas y actividad reciente del Dashboard.
+- Indicadores reales de Activos vigentes, disponibles, asignados, en operación, en mantenimiento y Usuarios activos.
+- Alertas para mantenimientos activos, retornos vencidos, próximos mantenimientos y Activos registrados pendientes de colocación.
+- Estado de carga progresiva y estados controlados de ausencia de datos y error.
+- Accesos rápidos a los flujos existentes de Activos TI y Usuarios.
+
+### Changed
+
+- El Dashboard dejó de consumir `mock-data.ts`.
+- La actividad reciente ahora utiliza los ocho eventos más recientes de `asset_history`.
+- El estado del proyecto muestra el Sprint 8 como completado.
+- Las acciones de Licencias, Proveedores y otros módulos futuros dejaron de presentarse como flujos disponibles.
+
+### Validated
+
+- Los indicadores visibles coincidieron con conteos directos y de solo lectura en PostgreSQL.
+- La sesión autenticada mostró datos persistentes, alertas y actividad reciente sin errores de aplicación.
+- `pnpm.cmd run lint`, `pnpm.cmd run typecheck` y `pnpm.cmd run build` finalizaron correctamente.
+
 ## 2026-07-17 - Cierre de Sprint 7.9
 
 ### Added
