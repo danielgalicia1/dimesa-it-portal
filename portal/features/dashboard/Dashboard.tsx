@@ -203,7 +203,7 @@ export function Dashboard({ data, errorMessage }: DashboardProps) {
         <Card className="mt-10" title="Estado del Proyecto">
           <InfoGrid className="sm:grid-cols-2 lg:grid-cols-4">
             <InfoItem label="Versión" value="0.1 Alpha" />
-            <InfoItem label="Sprint" value="8.1" />
+            <InfoItem label="Sprint" value="9" />
             <InfoItem
               label="Estado"
               value={<StatusBadge tone="success">Completado</StatusBadge>}

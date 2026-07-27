@@ -1087,6 +1087,118 @@ export type Database = {
         }
         Relationships: []
       }
+      user_import_batch_items: {
+        Row: {
+          area_id: string | null
+          area_name: string | null
+          batch_id: string
+          created_at: string
+          email: string | null
+          employee_number: string
+          full_name: string
+          id: string
+          location_id: string | null
+          location_name: string | null
+          person_id: string
+          row_number: number
+        }
+        Insert: {
+          area_id?: string | null
+          area_name?: string | null
+          batch_id: string
+          created_at?: string
+          email?: string | null
+          employee_number: string
+          full_name: string
+          id?: string
+          location_id?: string | null
+          location_name?: string | null
+          person_id: string
+          row_number: number
+        }
+        Update: {
+          area_id?: string | null
+          area_name?: string | null
+          batch_id?: string
+          created_at?: string
+          email?: string | null
+          employee_number?: string
+          full_name?: string
+          id?: string
+          location_id?: string | null
+          location_name?: string | null
+          person_id?: string
+          row_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_import_batch_items_area_id_fkey"
+            columns: ["area_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_import_batch_items_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "user_import_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_import_batch_items_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_import_batch_items_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_import_batches: {
+        Row: {
+          created_at: string
+          created_count: number
+          file_name: string
+          file_sha256: string
+          id: string
+          imported_by: string
+          total_rows: number
+        }
+        Insert: {
+          created_at?: string
+          created_count: number
+          file_name: string
+          file_sha256: string
+          id?: string
+          imported_by: string
+          total_rows: number
+        }
+        Update: {
+          created_at?: string
+          created_count?: number
+          file_name?: string
+          file_sha256?: string
+          id?: string
+          imported_by?: string
+          total_rows?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_import_batches_imported_by_fkey"
+            columns: ["imported_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       provider_contacts: {
         Row: {
           active: boolean
@@ -1231,6 +1343,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      import_people_batch: {
+        Args: {
+          p_file_name: string
+          p_file_sha256: string
+          p_rows: Json
+        }
+        Returns: string
+      }
       is_valid_asset_transition: {
         Args: {
           next_status: Database["public"]["Enums"]["asset_status"]

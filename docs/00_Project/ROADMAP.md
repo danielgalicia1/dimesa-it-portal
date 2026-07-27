@@ -24,19 +24,20 @@ Consolidar el registro cronológico de los Sprint realizados y mantener visible 
 | Sprint 8.1 | Completado | Depuración incremental de Usuarios, Activos y operaciones demostrativas para establecer una línea base limpia. |
 | Sprint 8.2 | Completado | Auditoría de datos mock restantes e identificación del catálogo demostrativo de Proveedores. |
 | Sprint 8.3 | Completado | Gestión persistente de Proveedores, contactos, productos y servicios, Expediente e integraciones operativas. |
+| Sprint 9 | Completado | Carga masiva de Usuarios asignables mediante CSV, validación previa, importación atómica e Historial de lotes. |
 
 ## Cierre más reciente
 
-- **Sprint:** 8.3 - Gestión de Proveedores.
+- **Sprint:** 9 - Carga Masiva de Usuarios Asignables.
 - **Fecha de cierre:** 20 de julio de 2026.
-- **Resultado:** módulo persistente de Proveedores completado; el catálogo demostrativo fue retirado y el entorno permanece listo para capturar BARCO, ZIMAGO y futuros Proveedores desde la interfaz.
-- **Siguiente decisión:** retomar el alcance previamente acordado de Sprint 9.
+- **Resultado:** importación CSV con plantilla, vista previa, validación estricta, confirmación transaccional y trazabilidad por lote.
+- **Siguiente decisión:** definir y autorizar el alcance del próximo Sprint.
 
 ## Próximo Sprint
 
 | Sprint | Estado | Alcance |
 |---|---|---|
-| Sprint 9 | Pendiente de inicio | Retomar el alcance funcional previamente acordado después del cierre de Proveedores. |
+| Por definir | Pendiente de autorización | Seleccionar el siguiente bloque funcional después del cierre de Sprint 9. |
 
 ## Horizonte posterior
 

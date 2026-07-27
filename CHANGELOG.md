@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-07-20 - Cierre de Sprint 9
+
+### Added
+
+- Ruta `/users/import` para carga masiva de Usuarios asignables.
+- Plantilla CSV UTF-8 compatible con Excel y separadores por coma o punto y coma.
+- Vista previa por fila con resolución de Área y Ubicación, errores y duplicados.
+- Tablas `user_import_batches` y `user_import_batch_items` para trazabilidad del lote.
+- Función transaccional `import_people_batch` con autorización operativa en profundidad.
+- Huella SHA-256, responsable, fecha, totales e identificadores por importación.
+
+### Changed
+
+- El módulo de Usuarios incorpora acceso directo a Carga masiva.
+- Los números de empleado y correos son únicos sin distinguir mayúsculas y minúsculas.
+- El Dashboard identifica Sprint 9 como el último Sprint completado.
+
+### Validated
+
+- Vista previa sin escritura y límite de 500 filas.
+- Importación completa dentro de una transacción y `ROLLBACK` sin dejar Usuarios ni lotes temporales.
+- Supabase DB lint, ESLint, TypeScript y compilación de producción sin errores.
+
+### Excluded
+
+- Archivos `.xlsx`, actualización o baja masiva, cuentas de acceso, roles y reversión automática.
+
 ## 2026-07-20 - Refinamiento transversal de paneles
 
 ### Changed

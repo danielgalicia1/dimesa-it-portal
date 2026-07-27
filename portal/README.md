@@ -186,9 +186,9 @@ Cada nueva funcionalidad seguirá este proceso:
 
 # Roadmap
 
-- **Último Sprint cerrado:** 8.3 - Gestión de Proveedores.
+- **Último Sprint cerrado:** 9 - Carga Masiva de Usuarios Asignables.
 - **Estado:** completado el 20 de julio de 2026.
-- **Resultado:** módulo persistente de Proveedores completado y catálogo demostrativo retirado incrementalmente.
-- **Siguiente Sprint:** Sprint 9 pendiente de inicio.
+- **Resultado:** importación CSV con vista previa, validación estricta, operación atómica e Historial de lotes.
+- **Siguiente Sprint:** pendiente de definición y autorización.
 
 Consulta el [roadmap oficial](../docs/00_Project/ROADMAP.md) para conocer el historial y los bloques posteriores.

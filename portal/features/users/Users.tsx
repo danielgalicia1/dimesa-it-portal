@@ -1,6 +1,6 @@
 "use client"
 
-import { Pencil, Plus, Search } from "lucide-react"
+import { Pencil, Plus, Search, Upload } from "lucide-react"
 import Link from "next/link"
 import { useMemo, useState } from "react"
 
@@ -48,7 +48,14 @@ export function Users() {
           title="Usuarios"
           description="Administra las personas a quienes se pueden asignar Activos TI."
           actions={
-            <Button asChild size="lg"><Link href="/users/new"><Plus aria-hidden="true" />Nuevo usuario</Link></Button>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild size="lg" variant="outline">
+                <Link href="/users/import"><Upload aria-hidden="true" />Carga masiva</Link>
+              </Button>
+              <Button asChild size="lg">
+                <Link href="/users/new"><Plus aria-hidden="true" />Nuevo usuario</Link>
+              </Button>
+            </div>
           }
         />
 

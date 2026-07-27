@@ -2,17 +2,43 @@
 
 ## Último Sprint cerrado
 
-- **Sprint:** 8.3 - Gestión de Proveedores
+- **Sprint:** 9 - Carga Masiva de Usuarios Asignables
 - **Estado:** Completado
 - **Fecha de inicio:** 20 de julio de 2026
 - **Fecha de cierre:** 20 de julio de 2026
 
 ## Seguimiento
 
-- **Último Sprint cerrado:** 8.3 - Gestión de Proveedores.
-- **Alcance autorizado:** implementar catálogo, contactos, productos y servicios, Expediente, relaciones operativas y retiro incremental de Proveedores demostrativos.
-- **Resultado:** módulo persistente completado y catálogo limpio, preparado para capturar Proveedores reales desde la interfaz.
-- **Sprint activo:** ninguno; Sprint 9 permanece pendiente de inicio.
+- **Último Sprint cerrado:** 9 - Carga Masiva de Usuarios Asignables.
+- **Alcance autorizado:** plantilla CSV, vista previa, validación contra Usuarios y catálogos, confirmación atómica y trazabilidad por lote.
+- **Resultado:** flujo completo disponible en `/users/import`, sin crear cuentas de acceso ni modificar perfiles.
+- **Sprint activo:** ninguno; el siguiente Sprint permanece pendiente de definición y autorización.
+
+## Sprint 9 cerrado
+
+### Objetivo
+
+Registrar grupos de colaboradores en `people` mediante CSV, con validación y vista previa antes de modificar la base de datos.
+
+### Alcance completado
+
+- Plantilla UTF-8 compatible con Excel y separadores por coma o punto y coma.
+- Máximo de 500 Usuarios y 1 MB por archivo.
+- Vista previa por fila con estado válido, duplicado o con error.
+- Validación exacta de Áreas y Ubicaciones activas.
+- Detección de números de empleado y correos duplicados dentro del archivo y del portal.
+- Confirmación explícita con revalidación en servidor.
+- Función PostgreSQL transaccional: todos los Usuarios y el lote se registran o ninguno.
+- Historial de lotes con archivo, SHA-256, responsable, fecha, totales e identificadores importados.
+- Actualización de Usuarios, Activos y Dashboard después de confirmar.
+
+### Límites
+
+- No incluye `.xlsx`, actualizaciones o bajas masivas, cuentas de acceso, roles, sincronizaciones externas ni reversión automática.
+
+### Estado
+
+La implementación, migración incremental y validación de atomicidad quedaron completadas sin conservar datos de prueba.
 
 ## Sprint 8.3 cerrado
 

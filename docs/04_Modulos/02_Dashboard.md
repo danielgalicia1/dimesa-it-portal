@@ -15,6 +15,8 @@ Mostrar en una sola pantalla el estado operativo actual del área de Tecnología
 - Accesos rápidos únicamente a procesos ya implementados.
 - Estados controlados de carga, ausencia de datos y error de consulta.
 
+La tarjeta de estado del proyecto se mantiene sincronizada con el último cierre y, desde Sprint 9, identifica la carga masiva de Usuarios como completada.
+
 ## Indicadores
 
 ### Resumen ejecutivo
