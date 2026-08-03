@@ -1170,6 +1170,8 @@ export type Database = {
           id: string
           imported_by: string
           total_rows: number
+          unchanged_count: number
+          updated_count: number
         }
         Insert: {
           created_at?: string
@@ -1179,6 +1181,8 @@ export type Database = {
           id?: string
           imported_by: string
           total_rows: number
+          unchanged_count?: number
+          updated_count?: number
         }
         Update: {
           created_at?: string
@@ -1188,6 +1192,8 @@ export type Database = {
           id?: string
           imported_by?: string
           total_rows?: number
+          unchanged_count?: number
+          updated_count?: number
         }
         Relationships: [
           {

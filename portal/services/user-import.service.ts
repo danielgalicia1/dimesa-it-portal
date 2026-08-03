@@ -19,7 +19,16 @@ const EXPECTED_HEADERS = [
   "correo",
   "area",
   "ubicacion",
+  "usuario_sugerido",
 ] as const
+
+const HEADER_ALIASES: Readonly<Record<string, (typeof EXPECTED_HEADERS)[number]>> = {
+  "nombre del trabajador": "nombre_completo",
+  clave: "numero_empleado",
+  "usuario sugerido": "usuario_sugerido",
+  "correo sugerido": "correo",
+  sucursal: "ubicacion",
+}
 
 type AreaRow = Tables<"areas">
 type LocationRow = Tables<"locations">
@@ -34,11 +43,18 @@ interface CsvRow {
 interface ImportReferences {
   readonly areas: readonly PersonCatalogItem[]
   readonly locations: readonly PersonCatalogItem[]
-  readonly people: readonly Pick<PersonRow, "employee_number" | "email">[]
+  readonly people: readonly Pick<
+    PersonRow,
+    "id" | "employee_number" | "full_name" | "email" | "area_id" | "location_id" | "active"
+  >[]
 }
 
 function normalize(value: string) {
-  return value.trim().toLocaleLowerCase("es-MX")
+  return value
+    .trim()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLocaleLowerCase("es-MX")
 }
 
 function parseCsv(text: string, delimiter: "," | ";"): CsvRow[] {
@@ -92,9 +108,10 @@ function parseCsv(text: string, delimiter: "," | ";"): CsvRow[] {
 function resolveCsv(text: string) {
   const attempts = ([";", ","] as const).map((delimiter) => {
     const rows = parseCsv(text, delimiter)
-    const headers = (rows[0]?.cells ?? []).map((header, index) =>
-      normalize(index === 0 ? header.replace(/^\uFEFF/, "") : header)
-    )
+    const headers = (rows[0]?.cells ?? []).map((header, index) => {
+      const normalized = normalize(index === 0 ? header.replace(/^\uFEFF/, "") : header)
+      return HEADER_ALIASES[normalized] ?? normalized
+    })
     return { delimiter, rows, headers }
   })
 
@@ -127,6 +144,9 @@ function emptyPreview(fileName: string, csvText: string, message: string): UserI
     rows: [],
     totalRows: 0,
     validRows: 0,
+    newRows: 0,
+    updatedRows: 0,
+    unchangedRows: 0,
     duplicateRows: 0,
     errorRows: 0,
     canImport: false,
@@ -139,7 +159,7 @@ async function getImportReferences(): Promise<ImportReferences> {
   const [areasResult, locationsResult, peopleResult] = await Promise.all([
     supabase.from("areas").select("id, name").eq("active", true).order("name"),
     supabase.from("locations").select("id, name").eq("active", true).order("name"),
-    supabase.from("people").select("employee_number, email"),
+    supabase.from("people").select("id, employee_number, full_name, email, area_id, location_id, active"),
   ])
 
   if (areasResult.error) throw new Error(areasResult.error.message)
@@ -149,7 +169,7 @@ async function getImportReferences(): Promise<ImportReferences> {
   return {
     areas: ((areasResult.data ?? []) as Pick<AreaRow, "id" | "name">[]).map(({ id, name }) => ({ id, name })),
     locations: ((locationsResult.data ?? []) as Pick<LocationRow, "id" | "name">[]).map(({ id, name }) => ({ id, name })),
-    people: (peopleResult.data ?? []) as Pick<PersonRow, "employee_number" | "email">[],
+    people: (peopleResult.data ?? []) as ImportReferences["people"],
   }
 }
 
@@ -197,12 +217,21 @@ export async function previewUserImport(
   const headerIndex = new Map(resolved.headers.map((header, index) => [header, index]))
   const areaMap = new Map(references.areas.map((item) => [normalize(item.name), item]))
   const locationMap = new Map(references.locations.map((item) => [normalize(item.name), item]))
-  const existingEmployeeNumbers = new Set(
-    references.people.flatMap((person) => person.employee_number ? [normalize(person.employee_number)] : [])
+  const peopleByEmployeeNumber = new Map(
+    references.people.flatMap((person) => person.employee_number
+      ? [[normalize(person.employee_number), person] as const]
+      : [])
   )
-  const existingEmails = new Set(
-    references.people.flatMap((person) => person.email ? [normalize(person.email)] : [])
+  const peopleByEmail = new Map(
+    references.people.flatMap((person) => person.email
+      ? [[normalize(person.email), person] as const]
+      : [])
   )
+  const peopleByName = new Map<string, typeof references.people[number][]>()
+  for (const person of references.people) {
+    const key = normalize(person.full_name)
+    peopleByName.set(key, [...(peopleByName.get(key) ?? []), person])
+  }
   const employeeNumberFrequency = new Map<string, number>()
   const emailFrequency = new Map<string, number>()
 
@@ -230,13 +259,9 @@ export async function previewUserImport(
     const issues: string[] = []
     let duplicate = false
 
-    if (!employeeNumber) issues.push("El número de empleado es obligatorio.")
-    else if (employeeNumber.length > 50) issues.push("El número de empleado excede 50 caracteres.")
+    if (employeeNumber.length > 50) issues.push("El número de empleado excede 50 caracteres.")
     else if ((employeeNumberFrequency.get(normalize(employeeNumber)) ?? 0) > 1) {
       issues.push("El número de empleado está repetido dentro del archivo.")
-      duplicate = true
-    } else if (existingEmployeeNumbers.has(normalize(employeeNumber))) {
-      issues.push("El número de empleado ya existe en el portal.")
       duplicate = true
     }
 
@@ -247,9 +272,6 @@ export async function previewUserImport(
     else if (emailValue && (emailFrequency.get(normalize(emailValue)) ?? 0) > 1) {
       issues.push("El correo está repetido dentro del archivo.")
       duplicate = true
-    } else if (emailValue && existingEmails.has(normalize(emailValue))) {
-      issues.push("El correo ya existe en el portal.")
-      duplicate = true
     }
 
     if (areaValue && !area) issues.push(`El Área “${areaValue}” no existe o está inactiva.`)
@@ -257,8 +279,38 @@ export async function previewUserImport(
       issues.push(`La Ubicación “${locationValue}” no existe o está inactiva.`)
     }
 
+    const employeeMatch = employeeNumber ? peopleByEmployeeNumber.get(normalize(employeeNumber)) : undefined
+    const emailMatch = emailValue ? peopleByEmail.get(normalize(emailValue)) : undefined
+    const nameMatches = !employeeNumber && !emailValue
+      ? peopleByName.get(normalize(fullName)) ?? []
+      : []
+
+    if (employeeMatch && emailMatch && employeeMatch.id !== emailMatch.id) {
+      issues.push("La clave y el correo pertenecen a Usuarios diferentes en el portal.")
+      duplicate = true
+    }
+    if (nameMatches.length > 1) {
+      issues.push("Hay más de un Usuario con este nombre; agrega clave o correo para identificarlo.")
+      duplicate = true
+    }
+
+    const existing = employeeMatch ?? emailMatch ?? (nameMatches.length === 1 ? nameMatches[0] : undefined)
+    const hasChanges = existing
+      ? normalize(existing.full_name) !== normalize(fullName)
+        || (existing.employee_number ? normalize(existing.employee_number) : "") !== normalize(employeeNumber)
+        || (existing.email ? normalize(existing.email) : "") !== normalize(emailValue)
+        || existing.area_id !== (area?.id ?? null)
+        || existing.location_id !== (location?.id ?? null)
+        || !existing.active
+      : false
+
+    const status = issues.length > 0
+      ? duplicate ? "duplicate" : "error"
+      : !existing ? "new" : hasChanges ? "update" : "unchanged"
+
     return {
       rowNumber: row.lineNumber,
+      targetPersonId: existing?.id ?? null,
       employeeNumber,
       fullName,
       email: emailValue || null,
@@ -266,12 +318,15 @@ export async function previewUserImport(
       area: area?.name ?? (areaValue || null),
       locationId: location?.id ?? null,
       location: location?.name ?? (locationValue || null),
-      status: issues.length === 0 ? "valid" : duplicate ? "duplicate" : "error",
+      status,
       issues,
     }
   })
 
-  const validRows = rows.filter((row) => row.status === "valid").length
+  const newRows = rows.filter((row) => row.status === "new").length
+  const updatedRows = rows.filter((row) => row.status === "update").length
+  const unchangedRows = rows.filter((row) => row.status === "unchanged").length
+  const validRows = newRows + updatedRows + unchangedRows
   const duplicateRows = rows.filter((row) => row.status === "duplicate").length
   const errorRows = rows.filter((row) => row.status === "error").length
 
@@ -281,6 +336,9 @@ export async function previewUserImport(
     rows,
     totalRows: rows.length,
     validRows,
+    newRows,
+    updatedRows,
+    unchangedRows,
     duplicateRows,
     errorRows,
     canImport: rows.length > 0 && duplicateRows === 0 && errorRows === 0,
@@ -294,7 +352,9 @@ export async function importUserBatch(preview: UserImportPreview) {
   if (!preview.canImport) throw new Error("USER_IMPORT_PREVIEW_INVALID")
   const rows: Json[] = preview.rows.map((row) => ({
     row_number: row.rowNumber,
-    employee_number: row.employeeNumber,
+    person_id: row.targetPersonId,
+    row_action: row.status,
+    employee_number: row.employeeNumber || null,
     full_name: row.fullName,
     email: row.email,
     area_id: row.areaId,
@@ -329,6 +389,8 @@ export async function getUserImportBatches(): Promise<readonly UserImportBatch[]
     importedBy: profileNames.get(batch.imported_by) ?? "Perfil no disponible",
     totalRows: batch.total_rows,
     createdCount: batch.created_count,
+    updatedCount: batch.updated_count,
+    unchangedCount: batch.unchanged_count,
     createdAt: batch.created_at,
   }))
 }

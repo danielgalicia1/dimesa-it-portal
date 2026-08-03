@@ -95,9 +95,9 @@ export async function confirmUserImportAction(
     revalidatePath("/assets")
     return {
       success: true,
-      message: `Se importaron ${preview.totalRows} Usuarios correctamente.`,
+      message: `Proceso completado: ${preview.newRows} nuevos, ${preview.updatedRows} actualizados y ${preview.unchangedRows} sin cambios.`,
       batchId,
-      createdCount: preview.totalRows,
+      createdCount: preview.newRows,
     }
   } catch (error) {
     return { success: false, message: importErrorMessage(error) }

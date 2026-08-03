@@ -1,7 +1,8 @@
-export type UserImportRowStatus = "valid" | "duplicate" | "error"
+export type UserImportRowStatus = "new" | "update" | "unchanged" | "duplicate" | "error"
 
 export interface UserImportRow {
   readonly rowNumber: number
+  readonly targetPersonId: string | null
   readonly employeeNumber: string
   readonly fullName: string
   readonly email: string | null
@@ -19,6 +20,9 @@ export interface UserImportPreview {
   readonly rows: readonly UserImportRow[]
   readonly totalRows: number
   readonly validRows: number
+  readonly newRows: number
+  readonly updatedRows: number
+  readonly unchangedRows: number
   readonly duplicateRows: number
   readonly errorRows: number
   readonly canImport: boolean
@@ -31,6 +35,8 @@ export interface UserImportBatch {
   readonly importedBy: string
   readonly totalRows: number
   readonly createdCount: number
+  readonly updatedCount: number
+  readonly unchangedCount: number
   readonly createdAt: string
 }
 

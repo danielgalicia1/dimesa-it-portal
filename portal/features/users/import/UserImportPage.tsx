@@ -27,13 +27,17 @@ const dateFormatter = new Intl.DateTimeFormat("es-MX", {
 })
 
 function statusLabel(status: UserImportRowStatus) {
-  if (status === "valid") return "Válida"
+  if (status === "new") return "Nuevo"
+  if (status === "update") return "Actualizar"
+  if (status === "unchanged") return "Sin cambios"
   if (status === "duplicate") return "Duplicada"
   return "Con error"
 }
 
 function statusTone(status: UserImportRowStatus) {
-  if (status === "valid") return "success" as const
+  if (status === "new") return "success" as const
+  if (status === "update") return "info" as const
+  if (status === "unchanged") return "neutral" as const
   if (status === "duplicate") return "warning" as const
   return "critical" as const
 }
@@ -112,7 +116,7 @@ export function UserImportPage({ batches }: UserImportPageProps) {
           className="mt-6"
           eyebrow="Sprint 9"
           title="Carga masiva de Usuarios"
-          description="Valida un archivo CSV completo antes de registrar Usuarios asignables. No crea cuentas de acceso al portal."
+          description="Valida un archivo CSV antes de crear o actualizar Usuarios asignables. No elimina registros ni crea cuentas de acceso."
           actions={
             <Button asChild variant="outline">
               <Link href="/users"><RotateCcw aria-hidden="true" />Volver a Usuarios</Link>
@@ -171,11 +175,12 @@ export function UserImportPage({ batches }: UserImportPageProps) {
             </Card>
 
             {preview ? (
-              <Card title="3. Vista previa" description="Todas las filas deben ser válidas para habilitar la confirmación.">
-                <InfoGrid className="mb-5 sm:grid-cols-2 lg:grid-cols-4">
+              <Card title="3. Vista previa" description="Revisa qué Usuarios serán creados o actualizados antes de confirmar.">
+                <InfoGrid className="mb-5 sm:grid-cols-2 lg:grid-cols-5">
                   <InfoItem label="Filas recibidas" value={preview.totalRows} />
-                  <InfoItem label="Válidas" value={preview.validRows} />
-                  <InfoItem label="Duplicadas" value={preview.duplicateRows} />
+                  <InfoItem label="Nuevos" value={preview.newRows} />
+                  <InfoItem label="Actualizar" value={preview.updatedRows} />
+                  <InfoItem label="Sin cambios" value={preview.unchangedRows} />
                   <InfoItem label="Con error" value={preview.errorRows} />
                 </InfoGrid>
 
@@ -207,7 +212,13 @@ export function UserImportPage({ batches }: UserImportPageProps) {
                             <StatusBadge tone={statusTone(row.status)}>{statusLabel(row.status)}</StatusBadge>
                           </td>
                           <td className="max-w-[320px] px-3 py-4 text-muted-foreground">
-                            {row.issues.length > 0 ? row.issues.join(" ") : "Lista para importar."}
+                            {row.issues.length > 0
+                              ? row.issues.join(" ")
+                              : row.status === "new"
+                                ? "Se creará como Usuario activo."
+                                : row.status === "update"
+                                  ? "Se actualizarán sus datos y quedará activo."
+                                  : "Coincide con la información actual."}
                           </td>
                         </tr>
                       ))}
@@ -221,7 +232,7 @@ export function UserImportPage({ batches }: UserImportPageProps) {
                   </Button>
                   <Button type="button" size="lg" onClick={handleConfirm} disabled={!preview.canImport || isImportPending}>
                     <Upload aria-hidden="true" />
-                    {isImportPending ? "Importando..." : `Confirmar ${preview.totalRows} Usuarios`}
+                    {isImportPending ? "Aplicando cambios..." : `Confirmar ${preview.totalRows} Usuarios`}
                   </Button>
                 </div>
               </Card>
@@ -231,9 +242,13 @@ export function UserImportPage({ batches }: UserImportPageProps) {
           <aside className="space-y-6">
             <Card title="Reglas del lote">
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li>• Número de empleado obligatorio y único.</li>
+                <li>• Número de empleado opcional; si se captura, debe ser único.</li>
+                <li>• Correo y Ubicación son opcionales.</li>
                 <li>• Nombre completo de al menos 3 caracteres.</li>
                 <li>• Área y Ubicación deben coincidir exactamente con los catálogos.</li>
+                <li>• Coincidencia por clave, correo o nombre único.</li>
+                <li>• Los Usuarios existentes se actualizan; no se eliminan ausentes.</li>
+                <li>• “Sucursal” se interpreta como Ubicación; “Usuario sugerido” no crea una cuenta.</li>
                 <li>• Los Usuarios nuevos quedan activos.</li>
                 <li>• Si una fila falla, no se importa ninguna.</li>
                 <li>• No se crean cuentas, contraseñas ni roles.</li>
@@ -252,8 +267,11 @@ export function UserImportPage({ batches }: UserImportPageProps) {
                     <article key={batch.id} className="border-b border-white/10 pb-4 last:border-0 last:pb-0">
                       <div className="flex items-start justify-between gap-3">
                         <h3 className="break-all text-sm font-semibold text-foreground">{batch.fileName}</h3>
-                        <StatusBadge tone="success">{batch.createdCount}</StatusBadge>
+                        <StatusBadge tone="success">{batch.totalRows}</StatusBadge>
                       </div>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {batch.createdCount} nuevos · {batch.updatedCount} actualizados · {batch.unchangedCount} sin cambios
+                      </p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         {batch.importedBy} · {dateFormatter.format(new Date(batch.createdAt))}
                       </p>
