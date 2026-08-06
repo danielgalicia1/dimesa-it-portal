@@ -2,17 +2,26 @@
 
 ## Último Sprint cerrado
 
-- **Sprint:** 9 - Carga Masiva de Usuarios Asignables
+- **Sprint:** 10 - Licencias y Servicios Recurrentes
 - **Estado:** Completado
-- **Fecha de inicio:** 20 de julio de 2026
-- **Fecha de cierre:** 20 de julio de 2026
+- **Fecha de inicio:** 6 de agosto de 2026
+- **Fecha de cierre:** 6 de agosto de 2026
 
 ## Seguimiento
 
-- **Último Sprint cerrado:** 9 - Carga Masiva de Usuarios Asignables.
-- **Alcance autorizado:** plantilla CSV, vista previa, validación contra Usuarios y catálogos, confirmación atómica y trazabilidad por lote.
-- **Resultado:** flujo completo disponible en `/users/import`, sin crear cuentas de acceso ni modificar perfiles.
+- **Último Sprint cerrado:** 10 - Licencias y Servicios Recurrentes.
+- **Alcance autorizado:** licencias, suscripciones y servicios recurrentes; periodicidad, importes, vencimientos, pagos, renovaciones y alertas.
+- **Resultado:** módulo `/licenses` para controlar periodicidad, importes, pagos, vigencias, renovaciones y alertas operativas.
 - **Sprint activo:** ninguno; el siguiente Sprint permanece pendiente de definición y autorización.
+
+## Sprint 10 cerrado
+
+- Registro de licencias, suscripciones y servicios con periodicidad mensual, trimestral, semestral, anual o pago único.
+- Proveedor, modalidad, cantidad, importe, moneda, inicio, vencimiento, próximo pago y renovación automática.
+- Expediente con historial de pagos y renovaciones sin sobrescribir movimientos anteriores.
+- Alertas del Dashboard para pagos vencidos y próximos según días de anticipación configurables.
+- Navegación, alta, consulta y edición disponibles en `/licenses`.
+- No incluye contabilidad, cuentas por pagar, notificaciones externas ni archivos de comprobantes.
 
 ## Sprint 9 cerrado
 

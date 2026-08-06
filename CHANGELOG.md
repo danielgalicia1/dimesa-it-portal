@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-08-06 - Cierre de Sprint 10
+
+### Added
+
+- Módulo `/licenses` para Licencias, Suscripciones y Servicios recurrentes.
+- Periodicidad mensual, trimestral, semestral, anual y pago único.
+- Importe, moneda, próximo pago, vencimiento, renovación automática y anticipación de alertas.
+- Historial trazable de pagos y renovaciones.
+- Alertas de vencimientos y pagos próximos en el Dashboard.
+
+### Validated
+
+- Migración incremental sin reinicio de base de datos.
+- TypeScript, ESLint, build de producción y prueba transaccional reversible.
+
+### Excluded
+
+- Contabilidad, cuentas por pagar, notificaciones externas y almacenamiento de comprobantes.
+
+
 ## 2026-07-20 - Cierre de Sprint 9
 
 ### Added

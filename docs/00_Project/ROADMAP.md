@@ -25,26 +25,27 @@ Consolidar el registro cronológico de los Sprint realizados y mantener visible 
 | Sprint 8.2 | Completado | Auditoría de datos mock restantes e identificación del catálogo demostrativo de Proveedores. |
 | Sprint 8.3 | Completado | Gestión persistente de Proveedores, contactos, productos y servicios, Expediente e integraciones operativas. |
 | Sprint 9 | Completado | Carga masiva de Usuarios asignables mediante CSV, validación previa, importación atómica e Historial de lotes. |
+| Sprint 10 | Completado | Licencias, suscripciones y servicios recurrentes con pagos, renovaciones, vigencias y alertas. |
 
 ## Cierre más reciente
 
-- **Sprint:** 9 - Carga Masiva de Usuarios Asignables.
-- **Fecha de cierre:** 20 de julio de 2026.
-- **Resultado:** importación CSV con plantilla, vista previa, validación estricta, confirmación transaccional y trazabilidad por lote.
+- **Sprint:** 10 - Licencias y Servicios Recurrentes.
+- **Fecha de cierre:** 6 de agosto de 2026.
+- **Resultado:** control operativo de contratos recurrentes, periodicidad, próximos pagos, vencimientos e historial de renovaciones.
 - **Siguiente decisión:** definir y autorizar el alcance del próximo Sprint.
 
 ## Próximo Sprint
 
 | Sprint | Estado | Alcance |
 |---|---|---|
-| Por definir | Pendiente de autorización | Seleccionar el siguiente bloque funcional después del cierre de Sprint 9. |
+| Por definir | Pendiente de autorización | Seleccionar el siguiente bloque funcional después del cierre de Sprint 10. |
 
 ## Horizonte posterior
 
 Los siguientes bloques permanecen planificados, pero aún no tienen número de Sprint autorizado:
 
 - Implementación progresiva de las secciones del Expediente.
-- Interfaces de Software, Licencias, Garantías, Documentos, Evidencias, Bitácora, Relaciones y Observaciones.
+- Interfaces de Software, Garantías, Documentos, Evidencias, Bitácora, Relaciones y Observaciones.
 - Query Engine y consultas operativas transversales.
 - Auditoría y trazabilidad avanzada.
 - Pruebas automatizadas de componentes, hooks y servicios.

@@ -26,6 +26,7 @@ type MaintenanceRow = Pick<
   | "next_maintenance_on"
 >
 type ProfileRow = Pick<Tables<"profiles">, "id" | "display_name">
+type LicenseDueRow = Pick<Tables<"licenses">, "id" | "product" | "expires_on" | "next_payment_on" | "notice_days">
 
 function assertResult(error: { message: string } | null) {
   if (error) {
@@ -64,6 +65,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     upcomingMaintenancesResult,
     historyResult,
     profilesResult,
+    licensesResult,
   ] = await Promise.all([
     supabase
       .from("assets")
@@ -89,6 +91,7 @@ export async function getDashboardData(): Promise<DashboardData> {
       .order("created_at", { ascending: false })
       .limit(8),
     supabase.from("profiles").select("id, display_name"),
+    supabase.from("licenses").select("id, product, expires_on, next_payment_on, notice_days").eq("active", true),
   ])
 
   ;[
@@ -98,6 +101,7 @@ export async function getDashboardData(): Promise<DashboardData> {
     upcomingMaintenancesResult,
     historyResult,
     profilesResult,
+    licensesResult,
   ].forEach((result) => assertResult(result.error))
 
   const allAssets = (assetsResult.data ?? []) as AssetRow[]
@@ -117,6 +121,27 @@ export async function getDashboardData(): Promise<DashboardData> {
 
   const registeredAssets = countStatus("registered")
   const alerts: DashboardAlert[] = []
+  const dueLicenses = ((licensesResult.data ?? []) as LicenseDueRow[]).map((license) => ({
+    ...license,
+    dueOn: license.next_payment_on ?? license.expires_on,
+  })).filter((license) => license.dueOn)
+  const overdueLicenses = dueLicenses.filter((license) => license.dueOn! < today)
+  const upcomingLicenses = dueLicenses.filter((license) => {
+    if (license.dueOn! < today) return false
+    const limit = formatDateValue(addDays(now, license.notice_days))
+    return license.dueOn! <= limit
+  })
+
+  if (overdueLicenses.length > 0) alerts.push({
+    id: "overdue-licenses", title: `${overdueLicenses.length} pagos o licencias vencidos`,
+    detail: overdueLicenses.slice(0, 3).map((item) => item.product).join(", "),
+    meta: "Licencias y Servicios", tone: "critical",
+  })
+  if (upcomingLicenses.length > 0) alerts.push({
+    id: "upcoming-licenses", title: `${upcomingLicenses.length} pagos o renovaciones próximos`,
+    detail: upcomingLicenses.slice(0, 3).map((item) => item.product).join(", "),
+    meta: "Licencias y Servicios", tone: "warning",
+  })
 
   if (overdueMaintenances.length > 0) {
     const count = overdueMaintenances.length

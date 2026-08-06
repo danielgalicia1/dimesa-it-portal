@@ -33,7 +33,7 @@ El sistema permitirá administrar:
 | Dashboard | ✅ Sprint 8; indicadores, alertas y actividad real desde Supabase |
 | Activos TI | ✅ Sprint 7.9; alta, asignación, operación compartida, mantenimiento, baja e Historial |
 | Usuarios asignables | ✅ Sprint 7.9; alta, edición, catálogos y activación controlada |
-| Licencias | ⏳ Pendiente |
+| Licencias | ✅ Sprint 10; contratos recurrentes, pagos, renovaciones y alertas |
 | Proveedores | ✅ Sprint 8.3; catálogo, contactos, ofertas, Expediente y relaciones operativas |
 | Credenciales | ⏳ Pendiente |
 | Mantenimientos | ⏳ Pendiente |

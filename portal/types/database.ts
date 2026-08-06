@@ -935,10 +935,19 @@ export type Database = {
       licenses: {
         Row: {
           active: boolean
+          account_reference: string | null
+          amount: number | null
+          auto_renew: boolean
+          billing_cycle: string
           created_at: string
+          currency: string
           expires_on: string | null
           id: string
+          kind: string
           modality: string
+          next_payment_on: string | null
+          notes: string | null
+          notice_days: number
           product: string
           provider_id: string | null
           secure_reference: string | null
@@ -948,10 +957,19 @@ export type Database = {
         }
         Insert: {
           active?: boolean
+          account_reference?: string | null
+          amount?: number | null
+          auto_renew?: boolean
+          billing_cycle?: string
           created_at?: string
+          currency?: string
           expires_on?: string | null
           id?: string
+          kind?: string
           modality: string
+          next_payment_on?: string | null
+          notes?: string | null
+          notice_days?: number
           product: string
           provider_id?: string | null
           secure_reference?: string | null
@@ -961,10 +979,19 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          account_reference?: string | null
+          amount?: number | null
+          auto_renew?: boolean
+          billing_cycle?: string
           created_at?: string
+          currency?: string
           expires_on?: string | null
           id?: string
+          kind?: string
           modality?: string
+          next_payment_on?: string | null
+          notes?: string | null
+          notice_days?: number
           product?: string
           provider_id?: string | null
           secure_reference?: string | null
@@ -978,6 +1005,63 @@ export type Database = {
             columns: ["provider_id"]
             isOneToOne: false
             referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      license_renewals: {
+        Row: {
+          amount: number | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          license_id: string
+          notes: string | null
+          paid_on: string
+          payment_reference: string | null
+          period_ends_on: string | null
+          period_starts_on: string | null
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          license_id: string
+          notes?: string | null
+          paid_on: string
+          payment_reference?: string | null
+          period_ends_on?: string | null
+          period_starts_on?: string | null
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          license_id?: string
+          notes?: string | null
+          paid_on?: string
+          payment_reference?: string | null
+          period_ends_on?: string | null
+          period_starts_on?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "license_renewals_license_id_fkey"
+            columns: ["license_id"]
+            isOneToOne: false
+            referencedRelation: "licenses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "license_renewals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1349,6 +1433,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      record_license_renewal: {
+        Args: {
+          p_amount: number | null
+          p_currency: string
+          p_license_id: string
+          p_notes: string | null
+          p_paid_on: string
+          p_payment_reference: string | null
+          p_period_ends_on: string | null
+          p_period_starts_on: string | null
+        }
+        Returns: string
+      }
       import_people_batch: {
         Args: {
           p_file_name: string
